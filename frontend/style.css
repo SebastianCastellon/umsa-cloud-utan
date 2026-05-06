@@ -1,0 +1,633 @@
+/* ============================================
+   UTAN CLOUD - ESTILOS MODERNOS
+   Universidad Tecnológica de los Andes
+   ============================================ */
+
+/* Importar fuentes modernas */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===== HEADER MODERNO ===== */
+.header {
+    background: linear-gradient(135deg, #1A3E6F, #132A4B);
+    border-radius: 30px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.logo-umsa {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: white;
+    padding: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    object-fit: contain;
+}
+
+.logo-umsa:hover {
+    transform: scale(1.05);
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header p {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+/* ===== BARRA DE USUARIO (GLASSMORPHISM) ===== */
+.user-bar {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #1A3E6F, #132A4B);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+    background-size: cover;
+    background-position: center;
+}
+
+.user-avatar:hover {
+    transform: scale(1.05);
+}
+
+.user-details h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.user-details p {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 2px;
+}
+
+/* ===== BOTONES MODERNOS ===== */
+.btn, button, .btn-perfil, .btn-logout, .btn-admin {
+    border: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-perfil {
+    background: linear-gradient(135deg, #C9A03D, #b8860b);
+    color: white;
+    box-shadow: 0 4px 10px rgba(201,160,61,0.3);
+}
+
+.btn-perfil:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(201,160,61,0.4);
+}
+
+.btn-logout {
+    background: linear-gradient(135deg, #dc3545, #b02a37);
+    color: white;
+    box-shadow: 0 4px 10px rgba(220,53,69,0.3);
+}
+
+.btn-logout:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(220,53,69,0.4);
+}
+
+.btn-admin {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+}
+
+.btn-admin:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(108,117,125,0.4);
+}
+
+/* ===== TARJETAS (CARDS) ===== */
+.card {
+    background: white;
+    border-radius: 24px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card h2::before {
+    content: '';
+    width: 5px;
+    height: 25px;
+    background: linear-gradient(135deg, #1A3E6F, #C9A03D);
+    border-radius: 3px;
+    display: inline-block;
+}
+
+/* ===== SECCIÓN DE BIENVENIDA ===== */
+.welcome-section {
+    text-align: center;
+    background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+    border-radius: 24px;
+    padding: 35px;
+}
+
+.welcome-section h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* ===== GRID DE RÉCORD ACADÉMICO ===== */
+.record-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.record-item {
+    text-align: center;
+    padding: 20px 15px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+    border-radius: 20px;
+    transition: all 0.3s;
+    border: 1px solid #eee;
+}
+
+.record-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-color: #1A3E6F;
+}
+
+.record-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1A3E6F;
+    line-height: 1.2;
+}
+
+.record-label {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* ===== TARJETAS DE MATERIA ===== */
+.materia-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    padding: 20px;
+    background: white;
+    transition: all 0.3s;
+}
+
+.materia-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border-color: #1A3E6F;
+}
+
+.materia-titulo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 15px;
+    border-left: 4px solid #C9A03D;
+    padding-left: 12px;
+}
+
+/* ===== BIMESTRES ===== */
+.bimestre-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.bimestre-item {
+    flex: 1;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 16px;
+    padding: 12px 8px;
+    min-width: 70px;
+    transition: all 0.2s;
+}
+
+.bimestre-item:hover {
+    background: #e8eaed;
+    transform: scale(1.02);
+}
+
+.bimestre-label {
+    font-size: 0.7rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.bimestre-valor {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1A3E6F;
+}
+
+/* ===== ESTADOS ===== */
+.estado-aprobado {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.estado-reprobado {
+    background: linear-gradient(135deg, #dc3545, #b02a37);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* ===== ISO CARD ===== */
+.iso-card {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+}
+
+.iso-card h2 {
+    color: white;
+}
+
+.iso-item {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 12px;
+    transition: all 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.iso-item:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(5px);
+}
+
+.iso-norma {
+    font-weight: 700;
+    color: #C9A03D;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.iso-item h4 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.iso-item p {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 20px;
+}
+
+/* ===== IMÁGENES DE RECURSOS ===== */
+.imagen-recurso {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.imagen-recurso:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ===== MODAL ===== */
+.modal-imagen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 1000;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.3rem;
+    }
+    
+    .user-bar {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .card h2 {
+        font-size: 1.2rem;
+    }
+    
+    .bimestre-grid {
+        gap: 8px;
+    }
+    
+    .bimestre-item {
+        padding: 8px 4px;
+    }
+    
+    .bimestre-valor {
+        font-size: 1rem;
+    }
+    
+    .record-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .user-bar, .header {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* ===== LOADING SPINNER ===== */
+.loading-spinner {
+    text-align: center;
+    padding: 40px;
+}
+
+.loading-spinner::after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e0e0e0;
+    border-top-color: #1A3E6F;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== ERROR MESSAGE ===== */
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 16px;
+    text-align: center;
+    border-left: 4px solid #dc3545;
+}
+
+/* ===== TABLAS ===== */
+.tabla-estudiantes {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tabla-estudiantes th {
+    background: #1A3E6F;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.tabla-estudiantes td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.tabla-estudiantes tr:hover {
+    background: #f5f5f5;
+}
+
+/* ===== CERTIFICADOS ===== */
+.certificados-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.certificado-card {
+    flex: 1;
+    min-width: 200px;
+    max-width: 240px;
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    border: 1px solid rgba(26,62,111,0.2);
+}
+
+.certificado-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    border-color: #C9A03D;
+}
+
+.certificado-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.certificado-norma {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1A3E6F;
+    background: rgba(26,62,111,0.1);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 30px;
+    margin-bottom: 12px;
+}
+
+.certificado-titulo {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.certificado-detalle {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    font-size: 0.7rem;
+}
+
+.certificado-fecha {
+    background: #e8f4fd;
+    padding: 3px 10px;
+    border-radius: 15px;
+    color: #1A3E6F;
+}
+
+.certificado-estado {
+    background: #d4edda;
+    padding: 3px 10px;
+    border-radius: 15px;
+    color: #28a745;
+}
+
+.certificado-sello {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: #C9A03D;
+    border-top: 1px dashed #ddd;
+    padding-top: 12px;
+    margin-top: 5px;
+}

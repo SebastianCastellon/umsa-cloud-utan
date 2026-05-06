@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - UTAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo-umsa {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            padding: 8px;
+            margin-bottom: 10px;
+            object-fit: contain;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .user-bar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: #1A3E6F;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .btn-volver {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-volver:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2::before {
+            content: '';
+            width: 5px;
+            height: 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .foto-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .foto-perfil {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #C9A03D;
+            background: #f0f0f0;
+            transition: transform 0.3s;
+        }
+
+        .foto-perfil:hover {
+            transform: scale(1.05);
+        }
+
+        .foto-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin: 0 auto;
+            border: 4px solid #C9A03D;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1A3E6F;
+            box-shadow: 0 0 0 3px rgba(26,62,111,0.1);
+        }
+
+        input[readonly] {
+            background: #f8f9fa;
+            cursor: not-allowed;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .btn-guardar {
+            background: #1A3E6F;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-guardar:hover {
+            background: #0D2440;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(26,62,111,0.3);
+        }
+
+        .mensaje {
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .mensaje-exito {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .mensaje-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .info-cargando {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        small {
+            font-size: 0.7rem;
+            color: #888;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top-color: #1A3E6F;
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .card {
+                padding: 20px;
+            }
+            .user-bar {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="Logo UTAN.png" alt="UTAN" class="logo-umsa" onerror="this.style.display='none'">
+            <h1>Universidad Tecnológica de los Andes</h1>
+            <p>UTAN · Sistema de Gestión Académica</p>
+        </div>
+
+        <div class="user-bar">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">👤</div>
+                <div>
+                    <h3 id="userName" style="margin:0">Cargando...</h3>
+                    <p id="userCarnet" style="margin:5px 0 0; font-size:12px; color:#666;"></p>
+                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#C9A03D; font-weight:bold;"></p>
+                </div>
+            </div>
+            <button onclick="window.location.href='index.html'" class="btn-volver">← Volver al Dashboard</button>
+        </div>
+
+        <div class="card">
+            <h2>Mi Perfil Académico</h2>
+            <p style="margin-bottom: 20px; color: #666;">Completa o edita tus datos personales</p>
+
+            <div id="cargando" class="info-cargando">
+                <div class="loading-spinner"></div>
+                Cargando tus datos desde Firestore...
+            </div>
+
+            <div id="perfilFormulario" style="display: none;">
+                <div class="foto-container">
+                    <div>
+                        <div id="fotoPlaceholder" class="foto-placeholder">👤</div>
+                        <img id="fotoPerfilImg" class="foto-perfil" style="display: none;">
+                    </div>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label>URL de tu foto de perfil (opcional)</label>
+                        <input type="url" id="fotoURL" placeholder="https://ejemplo.com/mi-foto.jpg">
+                        <small>Pega el enlace de una imagen (de Google Drive, Imgur, etc.)</small>
+                    </div>
+                </div>
+
+                <div id="mensaje" class="mensaje"></div>
+
+                <form id="perfilForm">
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Nombres completos</label>
+                            <input type="text" id="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Carnet de Identidad</label>
+                            <input type="text" id="ci" readonly style="background:#f0f0f0;">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Correo electrónico</label>
+                            <input type="email" id="email" readonly style="background:#f0f0f0;">
+                        </div>
+                        <div class="form-group">
+                            <label>Carrera</label>
+                            <select id="carreraSelect" required>
+                                <option value="">-- Cargando carreras... --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Facultad</label>
+                            <input type="text" id="facultad" readonly style="background:#f0f0f0;">
+                        </div>
+                        <div class="form-group">
+                            <label>Semestre actual</label>
+                            <input type="number" id="semestreActual" min="1" max="12" value="1">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Fecha de nacimiento</label>
+                            <input type="date" id="fechaNacimiento">
+                        </div>
+                        <div class="form-group">
+                            <label>Género</label>
+                            <select id="genero">
+                                <option value="">Seleccionar</option>
+                                <option value="Femenino">Femenino</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label>Zona/Dirección</label>
+                            <input type="text" id="zona" placeholder="Ej: Sopocachi, Miraflores...">
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de sangre</label>
+                            <select id="tipoSangre">
+                                <option value="">Seleccionar</option>
+                                <option value="A+">A+</option><option value="A-">A-</option>
+                                <option value="B+">B+</option><option value="B-">B-</option>
+                                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                <option value="O+">O+</option><option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Número de Diploma de Bachiller</label>
+                        <input type="text" id="diplomaBachiller" placeholder="Ej: 2024-123456">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono/Celular</label>
+                        <input type="tel" id="telefono" placeholder="Ej: 76543210">
+                    </div>
+
+                    <hr>
+
+                    <button type="submit" class="btn-guardar">Guardar Cambios</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Universidad Tecnológica de los Andes - Carrera de Ingeniería Informática</p>
+            <p>Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBMz2ruGqh6cLHGtUiVfzW-Z2qSZIyRdjw",
+            authDomain: "umsa-notas-feria.firebaseapp.com",
+            projectId: "umsa-notas-feria",
+            storageBucket: "umsa-notas-feria.firebasestorage.app",
+            messagingSenderId: "482099863184",
+            appId: "1:482099863184:web:666992ced15ba00ce28215"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let estudianteDocId = null;
+        let estudianteActual = null;
+        let carrerasLista = [];
+
+        function mostrarMensaje(texto, tipo) {
+            const mensajeDiv = document.getElementById('mensaje');
+            mensajeDiv.textContent = texto;
+            mensajeDiv.className = `mensaje mensaje-${tipo}`;
+            mensajeDiv.style.display = 'block';
+            setTimeout(() => mensajeDiv.style.display = 'none', 4000);
+        }
+
+        function actualizarFotoPreview(url) {
+            const fotoImg = document.getElementById('fotoPerfilImg');
+            const fotoPlaceholder = document.getElementById('fotoPlaceholder');
+            if (url && url.trim() !== '') {
+                fotoImg.src = url;
+                fotoImg.style.display = 'block';
+                fotoPlaceholder.style.display = 'none';
+            } else {
+                fotoImg.style.display = 'none';
+                fotoPlaceholder.style.display = 'flex';
+            }
+        }
+
+        function cargarFotoPerfilUrl(fotoURL) {
+            const avatarDiv = document.getElementById('userAvatar');
+            if (!avatarDiv) return;
+            if (fotoURL && fotoURL.trim() !== '') {
+                avatarDiv.style.backgroundImage = `url(${fotoURL})`;
+                avatarDiv.style.backgroundSize = 'cover';
+                avatarDiv.style.backgroundPosition = 'center';
+                avatarDiv.textContent = '';
+            } else {
+                avatarDiv.style.backgroundImage = '';
+                avatarDiv.textContent = '👤';
+            }
+        }
+
+        async function cargarCarrerasDisponibles() {
+            try {
+                const carrerasSnapshot = await getDocs(collection(db, "carreras"));
+                const selectCarrera = document.getElementById('carreraSelect');
+                selectCarrera.innerHTML = '<option value="">-- Seleccione una carrera --</option>';
+                
+                carrerasLista = [];
+                for (const doc of carrerasSnapshot.docs) {
+                    const carrera = doc.data();
+                    const carreraData = {
+                        id: doc.id,
+                        nombre: carrera.nombre,
+                        sigla: carrera.sigla,
+                        facultadId: carrera.facultadId
+                    };
+                    carrerasLista.push(carreraData);
+                    selectCarrera.innerHTML += `<option value="${doc.id}">${carrera.nombre} (${carrera.sigla || ''})</option>`;
+                }
+                
+                console.log("Carreras cargadas:", carrerasLista.length);
+                return carrerasLista;
+            } catch (error) {
+                console.error("Error cargando carreras:", error);
+                return [];
+            }
+        }
+
+        async function obtenerNombreFacultad(facultadId) {
+            if (!facultadId) return 'No asignada';
+            try {
+                const facultadDoc = await getDoc(doc(db, "facultades", facultadId));
+                if (facultadDoc.exists()) {
+                    return facultadDoc.data().nombre;
+                }
+                return 'Facultad no encontrada';
+            } catch (error) {
+                console.error("Error cargando facultad:", error);
+                return 'Error';
+            }
+        }
+
+        async function cargarDatos(docId) {
+            try {
+                const docRef = doc(db, "estudiantes", docId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    estudianteActual = data;
+                    
+                    document.getElementById('userName').textContent = data.nombre || 'Usuario';
+                    document.getElementById('userCarnet').innerHTML = `Carnet: ${data.ci || 'No registrado'}`;
+                    cargarFotoPerfilUrl(data.fotoURL);
+                    
+                    document.getElementById('nombre').value = data.nombre || '';
+                    document.getElementById('ci').value = data.ci || '';
+                    document.getElementById('email').value = data.email || '';
+                    document.getElementById('fechaNacimiento').value = data.fechaNacimiento || '';
+                    document.getElementById('genero').value = data.genero || '';
+                    document.getElementById('zona').value = data.zona || '';
+                    document.getElementById('tipoSangre').value = data.tipoSangre || '';
+                    document.getElementById('diplomaBachiller').value = data.diplomaBachiller || '';
+                    document.getElementById('telefono').value = data.telefono || '';
+                    document.getElementById('fotoURL').value = data.fotoURL || '';
+                    document.getElementById('semestreActual').value = data.semestre_actual || 1;
+                    actualizarFotoPreview(data.fotoURL || '');
+                    
+                    if (data.carreraId) {
+                        const selectCarrera = document.getElementById('carreraSelect');
+                        selectCarrera.value = data.carreraId;
+                        
+                        const carreraEncontrada = carrerasLista.find(c => c.id === data.carreraId);
+                        if (carreraEncontrada && carreraEncontrada.facultadId) {
+                            const nombreFacultad = await obtenerNombreFacultad(carreraEncontrada.facultadId);
+                            document.getElementById('facultad').value = nombreFacultad;
+                        } else {
+                            document.getElementById('facultad').value = 'No asignada';
+                        }
+                    }
+                    
+                    if (data.carreraId) {
+                        const carreraEncontrada = carrerasLista.find(c => c.id === data.carreraId);
+                        if (carreraEncontrada) {
+                            document.getElementById('userCarrera').innerHTML = `${carreraEncontrada.nombre}`;
+                        }
+                    }
+                    
+                    document.getElementById('cargando').style.display = 'none';
+                    document.getElementById('perfilFormulario').style.display = 'block';
+                } else {
+                    document.getElementById('cargando').innerHTML = '❌ No se encontró el documento del estudiante.';
+                    mostrarMensaje("No se encontró el documento", "error");
+                }
+            } catch (error) {
+                console.error("Error cargando datos:", error);
+                document.getElementById('cargando').innerHTML = `❌ Error al cargar: ${error.message}`;
+                mostrarMensaje("Error al cargar los datos: " + error.message, "error");
+            }
+        }
+
+        async function onCarreraChange() {
+            const carreraId = document.getElementById('carreraSelect').value;
+            if (!carreraId) {
+                document.getElementById('facultad').value = '';
+                document.getElementById('userCarrera').innerHTML = '';
+                return;
+            }
+            
+            const carreraEncontrada = carrerasLista.find(c => c.id === carreraId);
+            if (carreraEncontrada && carreraEncontrada.facultadId) {
+                const nombreFacultad = await obtenerNombreFacultad(carreraEncontrada.facultadId);
+                document.getElementById('facultad').value = nombreFacultad;
+                document.getElementById('userCarrera').innerHTML = `${carreraEncontrada.nombre}`;
+            } else {
+                document.getElementById('facultad').value = 'No asignada';
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            console.log("🔍 Buscando estudiante con email:", user.email);
+            
+            await cargarCarrerasDisponibles();
+            document.getElementById('carreraSelect').addEventListener('change', onCarreraChange);
+
+            try {
+                const estudiantesRef = collection(db, "estudiantes");
+                const q = query(estudiantesRef, where("email", "==", user.email));
+                const querySnapshot = await getDocs(q);
+                
+                if (!querySnapshot.empty) {
+                    querySnapshot.forEach(doc => {
+                        estudianteDocId = doc.id;
+                        console.log("✅ Documento encontrado, ID:", estudianteDocId);
+                    });
+                    await cargarDatos(estudianteDocId);
+                } else {
+                    console.error("❌ No se encontró estudiante con email:", user.email);
+                    document.getElementById('cargando').innerHTML = `
+                        ❌ No se encontró tu información de estudiante.<br>
+                        <small>Email buscado: ${user.email}</small><br>
+                        <small>Verifica que en Firestore exista un estudiante con este email exacto.</small>
+                    `;
+                }
+            } catch (error) {
+                console.error("Error en consulta:", error);
+                document.getElementById('cargando').innerHTML = `❌ Error al consultar Firestore: ${error.message}`;
+            }
+        });
+
+        document.getElementById('perfilForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!estudianteDocId) {
+                mostrarMensaje("Error: No se encontró el documento del estudiante", "error");
+                return;
+            }
+
+            const fotoURL = document.getElementById('fotoURL').value;
+            const carreraId = document.getElementById('carreraSelect').value;
+            
+            if (!carreraId) {
+                mostrarMensaje("Por favor seleccione una carrera", "error");
+                return;
+            }
+
+            const datosActualizados = {
+                nombre: document.getElementById('nombre').value,
+                carreraId: carreraId,
+                semestre_actual: parseInt(document.getElementById('semestreActual').value),
+                fechaNacimiento: document.getElementById('fechaNacimiento').value,
+                genero: document.getElementById('genero').value,
+                zona: document.getElementById('zona').value,
+                tipoSangre: document.getElementById('tipoSangre').value,
+                diplomaBachiller: document.getElementById('diplomaBachiller').value,
+                telefono: document.getElementById('telefono').value,
+                fotoURL: fotoURL,
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                const docRef = doc(db, "estudiantes", estudianteDocId);
+                await updateDoc(docRef, datosActualizados);
+                mostrarMensaje("✅ Datos guardados correctamente", "exito");
+                actualizarFotoPreview(fotoURL);
+                cargarFotoPerfilUrl(fotoURL);
+                document.getElementById('userName').textContent = document.getElementById('nombre').value;
+                
+                const carreraEncontrada = carrerasLista.find(c => c.id === carreraId);
+                if (carreraEncontrada) {
+                    document.getElementById('userCarrera').innerHTML = `${carreraEncontrada.nombre}`;
+                }
+            } catch (error) {
+                console.error("Error guardando:", error);
+                mostrarMensaje("❌ Error al guardar los datos: " + error.message, "error");
+            }
+        });
+    </script>
+</body>
+</html>

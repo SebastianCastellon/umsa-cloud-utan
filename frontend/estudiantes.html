@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal del Estudiante - UTAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo-universidad {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            padding: 8px;
+            margin-bottom: 10px;
+            object-fit: contain;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .user-bar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: #1A3E6F;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-perfil {
+            background: #C9A03D;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+
+        .btn-admin {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 25px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .record-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .record-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .record-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1A3E6F;
+        }
+
+        .materia-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #fefefe;
+            transition: all 0.2s;
+        }
+
+        .materia-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .materia-titulo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1A3E6F;
+            margin-bottom: 12px;
+            border-left: 4px solid #C9A03D;
+            padding-left: 12px;
+        }
+
+        .notas-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .nota-item {
+            flex: 1;
+            text-align: center;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 10px;
+            min-width: 70px;
+        }
+
+        .nota-label {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .nota-valor {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1A3E6F;
+        }
+
+        .materia-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .promedio-valor {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1A3E6F;
+        }
+
+        .examen-valor {
+            font-size: 16px;
+            font-weight: bold;
+            color: #C9A03D;
+        }
+
+        .estado-aprobado {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .estado-reprobado {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top-color: #1A3E6F;
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+        }
+
+        .btn-imagen {
+            background: #1A3E6F;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .vista-previa {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .modal-imagen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .modal-img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 12px;
+        }
+
+        .btn-cerrar-modal {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .certificados-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .certificado-card {
+            flex: 1;
+            min-width: 200px;
+            max-width: 240px;
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(26,62,111,0.2);
+        }
+
+        .certificado-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .certificado-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .certificado-norma {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1A3E6F;
+            background: rgba(26,62,111,0.1);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-bottom: 12px;
+        }
+
+        .certificado-titulo {
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .certificado-detalle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.7rem;
+        }
+
+        .certificado-fecha {
+            background: #e8f4fd;
+            padding: 3px 10px;
+            border-radius: 15px;
+            color: #1A3E6F;
+        }
+
+        .certificado-estado {
+            background: #d4edda;
+            padding: 3px 10px;
+            border-radius: 15px;
+            color: #28a745;
+        }
+
+        .certificado-sello {
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            color: #C9A03D;
+            border-top: 1px dashed #ddd;
+            padding-top: 12px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .notas-grid {
+                gap: 8px;
+            }
+            .nota-item {
+                padding: 6px;
+            }
+            .nota-valor {
+                font-size: 16px;
+            }
+            .user-bar {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="Logo UTAN.png" alt="UTAN" class="logo-universidad" id="logoUniversidad">
+            <h1 id="nombreUniversidad">Universidad Tecnológica de los Andes</h1>
+            <p id="infoUniversidad">UTAN · Portal del Estudiante</p>
+        </div>
+
+        <div class="user-bar">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">👤</div>
+                <div>
+                    <h3 id="userName" style="margin:0">Cargando...</h3>
+                    <p id="userCarnet" style="margin:5px 0 0; font-size:12px; color:#666;"></p>
+                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#C9A03D; font-weight:bold;"></p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button id="btnPerfil" onclick="window.location.href='perfil.html'" class="btn-perfil" style="display: none;"><i class="fas fa-user"></i> Mi Perfil</button>
+                <button id="btnInscripciones" onclick="window.location.href='inscripciones.html'" class="btn-perfil" style="display: none;"><i class="fas fa-book"></i> Inscripciones</button>
+                <button id="btnAdmin" onclick="window.location.href='admin.html'" class="btn-admin" style="display: none;"><i class="fas fa-cog"></i> Panel Admin</button>
+                <button onclick="cerrarSesionFirebase()" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <div id="seccionesEstudiante" style="display: none;">
+            <div class="welcome-section">
+                <h2><i class="fas fa-graduation-cap"></i> Bienvenido al Portal del Estudiante</h2>
+                <p>Consulta tu historial académico desde Firestore en la nube</p>
+                <button onclick="cargarHistorialFirestore()" class="btn-imagen"><i class="fas fa-chart-line"></i> Ver mi Historial Académico</button>
+            </div>
+
+            <div id="results" class="card" style="display: none;"></div>
+
+            <div class="card">
+                <h2><i class="fas fa-project-diagram"></i> Malla Curricular</h2>
+                <p style="text-align: center; margin-bottom: 15px; font-size: 14px; color: #555;">Malla Curricular de la Carrera</p>
+                <div style="text-align: center;">
+                    <img src="mallafacarreradeingeneriadesistemasycomputacion.png" alt="Malla Curricular" class="vista-previa" onclick="abrirModalImagen('malla.jpeg')">
+                    <br>
+                    <button class="btn-imagen" onclick="abrirModalImagen('mallafacarreradeingeneriadesistemasycomputacion.png')"><i class="fas fa-image"></i> Ver imagen completa</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-chalkboard-user"></i> Plantel Docente y Horarios</h2>
+                <p style="text-align: center; margin-bottom: 15px; font-size: 14px; color: #555;">Docentes por materia, grados académicos y horarios de clase</p>
+                <div style="text-align: center;">
+                    <img src="docentesutan.png" alt="Plantel Docente" class="vista-previa" onclick="abrirModalImagen('docentes.jpeg')">
+                    <br>
+                    <button class="btn-imagen" onclick="abrirModalImagen('docentesutan.jpeg')"><i class="fas fa-chalkboard-user"></i> Ver imagen completa</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-shield-alt"></i> Certificaciones de Seguridad</h2>
+                <p class="iso-subtitle">Estándares Internacionales Acreditados</p>
+                <div id="isoGrid"></div>
+            </div>
+
+            <div id="modalImagen" class="modal-imagen">
+                <img id="modalImg" class="modal-img" src="">
+                <button class="btn-cerrar-modal" onclick="cerrarModalImagen()"><i class="fas fa-times"></i> Cerrar</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Universidad Tecnológica de los Andes - Carrera de Ingeniería Informática</p>
+            <p>Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001</p>
+        </div>
+
+        <div style="position: fixed; bottom: 20px; right: 20px;">
+            <a href="index.html" style="background: #1A3E6F; color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                <i class="fas fa-home"></i>
+            </a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBMz2ruGqh6cLHGtUiVfzW-Z2qSZIyRdjw",
+            authDomain: "umsa-notas-feria.firebaseapp.com",
+            projectId: "umsa-notas-feria",
+            storageBucket: "umsa-notas-feria.firebasestorage.app",
+            messagingSenderId: "482099863184",
+            appId: "1:482099863184:web:666992ced15ba00ce28215"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let estudianteActual = null;
+
+        async function cargarInfoUniversidad() {
+            try {
+                const universidadDoc = await getDoc(doc(db, 'universidad', 'utan'));
+                if (universidadDoc.exists()) {
+                    const uni = universidadDoc.data();
+                    document.getElementById('nombreUniversidad').textContent = uni.nombre;
+                    document.getElementById('infoUniversidad').innerHTML = `${uni.sigla} · Portal del Estudiante`;
+                    if (uni.logoURL) {
+                        document.getElementById('logoUniversidad').src = uni.logoURL;
+                    }
+                }
+            } catch (error) {
+                console.error('Error cargando universidad:', error);
+            }
+        }
+
+        function abrirModalImagen(src) {
+            const modal = document.getElementById('modalImagen');
+            const modalImg = document.getElementById('modalImg');
+            modal.style.display = 'flex';
+            modalImg.src = src;
+        }
+
+        function cerrarModalImagen() {
+            document.getElementById('modalImagen').style.display = 'none';
+        }
+
+        window.abrirModalImagen = abrirModalImagen;
+        window.cerrarModalImagen = cerrarModalImagen;
+
+        function cargarFotoPerfilUrl(fotoURL) {
+            const avatarDiv = document.getElementById('userAvatar');
+            if (!avatarDiv) return;
+            if (fotoURL && fotoURL.trim() !== '') {
+                avatarDiv.style.backgroundImage = `url(${fotoURL})`;
+                avatarDiv.style.backgroundSize = 'cover';
+                avatarDiv.style.backgroundPosition = 'center';
+                avatarDiv.textContent = '';
+            } else {
+                avatarDiv.style.backgroundImage = '';
+                avatarDiv.textContent = '👤';
+            }
+        }
+
+        async function cargarInfoISO() {
+            const isoGrid = document.getElementById('isoGrid');
+            if (!isoGrid) return;
+            isoGrid.innerHTML = `
+                <div class="certificados-grid">
+                    <div class="certificado-card">
+                        <div class="certificado-icon">📜</div>
+                        <div class="certificado-norma">ISO/IEC 27001:2022</div>
+                        <div class="certificado-titulo">Sistema de Gestión de Seguridad de la Información</div>
+                        <div class="certificado-detalle">
+                            <span class="certificado-fecha">Certificado: 2026</span>
+                            <span class="certificado-estado">Vigente</span>
+                        </div>
+                        <div class="certificado-sello">CERTIFICADO</div>
+                    </div>
+                    <div class="certificado-card">
+                        <div class="certificado-icon">☁️</div>
+                        <div class="certificado-norma">ISO/IEC 27017:2015</div>
+                        <div class="certificado-titulo">Controles de Seguridad para Servicios Cloud</div>
+                        <div class="certificado-detalle">
+                            <span class="certificado-fecha">Certificado: 2026</span>
+                            <span class="certificado-estado">Vigente</span>
+                        </div>
+                        <div class="certificado-sello">CERTIFICADO</div>
+                    </div>
+                    <div class="certificado-card">
+                        <div class="certificado-icon">🔒</div>
+                        <div class="certificado-norma">ISO/IEC 27018:2019</div>
+                        <div class="certificado-titulo">Protección de Datos Personales en la Nube</div>
+                        <div class="certificado-detalle">
+                            <span class="certificado-fecha">Certificado: 2026</span>
+                            <span class="certificado-estado">Vigente</span>
+                        </div>
+                        <div class="certificado-sello">CERTIFICADO</div>
+                    </div>
+                    <div class="certificado-card">
+                        <div class="certificado-icon">🛡️</div>
+                        <div class="certificado-norma">ISO 22301:2019</div>
+                        <div class="certificado-titulo">Continuidad del Negocio</div>
+                        <div class="certificado-detalle">
+                            <span class="certificado-fecha">Certificado: 2026</span>
+                            <span class="certificado-estado">Vigente</span>
+                        </div>
+                        <div class="certificado-sello">CERTIFICADO</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            await cargarInfoUniversidad();
+
+            let esAdmin = false;
+            let usuarioData = null;
+            let usuarioId = null;
+
+            const estudiantesRef = collection(db, 'estudiantes');
+            const q = query(estudiantesRef, where('email', '==', user.email));
+            const estudiantesSnapshot = await getDocs(q);
+
+            if (!estudiantesSnapshot.empty) {
+                estudiantesSnapshot.forEach(doc => {
+                    usuarioData = { id: doc.id, ...doc.data() };
+                    usuarioId = doc.id;
+                });
+                esAdmin = usuarioData.rol === 'admin';
+            }
+
+            if (!usuarioData) {
+                const adminsRef = collection(db, 'admins');
+                const qAdmin = query(adminsRef, where('email', '==', user.email));
+                const adminsSnapshot = await getDocs(qAdmin);
+                
+                if (!adminsSnapshot.empty) {
+                    adminsSnapshot.forEach(doc => {
+                        usuarioData = { id: doc.id, ...doc.data(), rol: 'admin' };
+                        usuarioId = doc.id;
+                    });
+                    esAdmin = true;
+                }
+            }
+
+            if (!usuarioData) {
+                document.getElementById('userName').textContent = user.email;
+                document.getElementById('userCarnet').innerHTML = 'Carnet: No registrado';
+                document.getElementById('userCarrera').innerHTML = '';
+                return;
+            }
+
+            estudianteActual = {
+                ...usuarioData,
+                documentoId: usuarioId
+            };
+
+            document.getElementById('userName').textContent = estudianteActual.nombre || estudianteActual.name || 'Usuario';
+            document.getElementById('userCarnet').innerHTML = `Carnet: ${estudianteActual.ci || 'N/A'}`;
+            
+            if (estudianteActual.carreraId && !esAdmin) {
+                try {
+                    const carreraDoc = await getDoc(doc(db, 'carreras', estudianteActual.carreraId));
+                    if (carreraDoc.exists()) {
+                        const carrera = carreraDoc.data();
+                        document.getElementById('userCarrera').innerHTML = `${carrera.nombre} (${carrera.sigla}) · ${estudianteActual.semestre_actual || 1}° Semestre`;
+                    }
+                } catch (error) {
+                    console.error('Error cargando carrera:', error);
+                }
+            } else if (esAdmin) {
+                document.getElementById('userCarrera').innerHTML = 'Administrador del Sistema';
+            }
+            
+            const seccionesEstudiante = document.getElementById('seccionesEstudiante');
+            
+            if (esAdmin) {
+                document.getElementById('btnAdmin').style.display = 'inline-block';
+                document.getElementById('btnPerfil').style.display = 'none';
+                document.getElementById('btnInscripciones').style.display = 'none';
+                if (seccionesEstudiante) seccionesEstudiante.style.display = 'none';
+            } else {
+                document.getElementById('btnPerfil').style.display = 'inline-block';
+                document.getElementById('btnInscripciones').style.display = 'inline-block';
+                document.getElementById('btnAdmin').style.display = 'none';
+                if (seccionesEstudiante) seccionesEstudiante.style.display = 'block';
+            }
+            
+            cargarFotoPerfilUrl(estudianteActual.fotoURL);
+            cargarInfoISO();
+        });
+
+        window.cargarHistorialFirestore = async () => {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = '<div class="loading-spinner"></div><p style="text-align:center;">Cargando notas desde Firestore...</p>';
+
+            if (!estudianteActual) {
+                resultsDiv.innerHTML = `<div class="error-message">No se encontró información del estudiante.</div>`;
+                return;
+            }
+
+            if (estudianteActual.rol === 'admin') {
+                resultsDiv.innerHTML = `<div class="error-message">El administrador no tiene historial de notas.</div>`;
+                return;
+            }
+
+            try {
+                const notasRef = collection(db, 'notas');
+                const q = query(notasRef, where('estudianteId', '==', estudianteActual.documentoId));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    resultsDiv.innerHTML = `<div class="error-message">No hay notas registradas para este estudiante.</div>`;
+                    return;
+                }
+
+                const notas = [];
+                querySnapshot.forEach(doc => notas.push({ id: doc.id, ...doc.data() }));
+                mostrarHistorialFirestore(notas, estudianteActual);
+
+            } catch (error) {
+                console.error('Error:', error);
+                resultsDiv.innerHTML = `<div class="error-message">Error: ${error.message}</div>`;
+            }
+        };
+
+        function mostrarHistorialFirestore(notas, estudiante) {
+            const resultsDiv = document.getElementById('results');
+            
+            let sumaNotas = 0;
+            let materiasAprobadas = 0;
+            let materiasReprobadas = 0;
+            
+            notas.forEach(nota => {
+                const promedio = parseFloat(nota.promedio);
+                sumaNotas += promedio;
+                if (nota.estado === 'APROBADO') materiasAprobadas++;
+                else if (nota.estado === 'REPROBADO') materiasReprobadas++;
+            });
+            
+            const promedioGeneral = notas.length > 0 ? (sumaNotas / notas.length).toFixed(1) : 0;
+            
+            let materiasHTML = '';
+            notas.forEach(nota => {
+                const estadoClass = nota.estado === 'APROBADO' ? 'estado-aprobado' : 'estado-reprobado';
+                const nombreMateria = nota.materiaNombre || nota.materia || 'Materia sin nombre';
+                
+                materiasHTML += `
+                    <div class="materia-card">
+                        <div class="materia-titulo">${nombreMateria} (${nota.materiaCodigo || 'N/A'})</div>
+                        <div class="notas-grid">
+                            <div class="nota-item"><div class="nota-label">Nota 1</div><div class="nota-valor">${nota.nota1 ?? '-'}</div></div>
+                            <div class="nota-item"><div class="nota-label">Nota 2</div><div class="nota-valor">${nota.nota2 ?? '-'}</div></div>
+                            <div class="nota-item"><div class="nota-label">Nota 3</div><div class="nota-valor">${nota.nota3 ?? '-'}</div></div>
+                            <div class="nota-item"><div class="nota-label">Examen</div><div class="nota-valor examen-valor">${nota.examen ?? '-'}</div></div>
+                        </div>
+                        <div class="materia-footer">
+                            <div><strong>Promedio final:</strong> <span class="promedio-valor">${nota.promedio}</span> pts</div>
+                            <div><span class="${estadoClass}">${nota.estado}</span></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsDiv.innerHTML = `
+                <div style="background: #f0f7ff; border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+                    <h3><i class="fas fa-user-graduate"></i> ${estudiante.nombre}</h3>
+                    <p>Carnet: ${estudiante.ci} | ${estudiante.carreraNombre || 'Ingeniería de Sistemas'}</p>
+                </div>
+                <div class="record-grid">
+                    <div class="record-item"><div class="record-value">${notas.length}</div><div>Materias</div></div>
+                    <div class="record-item"><div class="record-value" style="color: #28a745;">${materiasAprobadas}</div><div>Aprobadas</div></div>
+                    <div class="record-item"><div class="record-value" style="color: #dc3545;">${materiasReprobadas}</div><div>Reprobadas</div></div>
+                    <div class="record-item"><div class="record-value">${promedioGeneral}</div><div>Promedio General</div></div>
+                </div>
+                <h4><i class="fas fa-clipboard-list"></i> Notas registradas en Firestore</h4>
+                ${materiasHTML}
+                <small style="display: block; margin-top: 20px; text-align: center; color: #888;">Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001</small>
+            `;
+        }
+
+        window.cerrarSesionFirebase = async () => {
+            await signOut(auth);
+            window.location.href = 'index.html';
+        };
+    </script>
+</body>
+</html>

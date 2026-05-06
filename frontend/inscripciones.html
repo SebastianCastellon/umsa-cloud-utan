@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripciones - UTAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo-umsa {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            padding: 8px;
+            margin-bottom: 10px;
+            object-fit: contain;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .user-bar {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: #1A3E6F;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+
+        .btn {
+            background: #1A3E6F;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            background: #0D2440;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #b02a37;
+        }
+
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            border-left: 4px solid #C9A03D;
+            padding-left: 15px;
+        }
+
+        .materia-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            padding: 16px;
+            transition: all 0.2s;
+        }
+
+        .materia-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .materia-titulo {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1A3E6F;
+            margin-bottom: 10px;
+        }
+
+        .materia-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .materia-info span {
+            background: #f0f0f0;
+            padding: 4px 10px;
+            border-radius: 15px;
+        }
+
+        .cupo-disponible {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .cupo-lleno {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .badge-inscrito {
+            background: #28a745;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .badge-aprobado {
+            background: #17a2b8;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .badge-bloqueado {
+            background: #dc3545;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        .prerrequisito-info {
+            font-size: 12px;
+            color: #dc3545;
+            margin-top: 8px;
+        }
+
+        .mensaje {
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        .mensaje-exito {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .mensaje-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+            flex-wrap: wrap;
+            background: white;
+            padding: 0 10px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: #555;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab:hover {
+            color: #C9A03D;
+            background: rgba(201, 160, 61, 0.1);
+        }
+
+        .tab.active {
+            color: #C9A03D;
+            border-bottom: 3px solid #C9A03D;
+            font-weight: bold;
+            background: transparent;
+        }
+
+        .info-cargando {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .semestre-header {
+            background: rgba(26, 62, 111, 0.05);
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin: 15px 0 10px 0;
+            border-left: 4px solid #1A3E6F;
+        }
+
+        .filtro-carrera {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top-color: #1A3E6F;
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .materia-info {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .user-bar {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            .tab {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="Logo UTAN.png" alt="UTAN" class="logo-umsa" onerror="this.style.display='none'">
+            <h1>Universidad Tecnológica de los Andes</h1>
+            <p>UTAN · Sistema de Gestión Académica</p>
+        </div>
+
+        <div class="user-bar">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar" onclick="window.location.href='perfil.html'">👤</div>
+                <div>
+                    <h3 id="userName" style="margin:0">Cargando...</h3>
+                    <p id="userCarnet" style="margin:5px 0 0; font-size:12px; color:#666;"></p>
+                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#C9A03D; font-weight:bold;"></p>
+                    <p id="userSemestre" style="margin:5px 0 0; font-size:12px; color:#1A3E6F; font-weight:bold;"></p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="window.location.href='index.html'" class="btn">Dashboard</button>
+                <button onclick="window.location.href='perfil.html'" class="btn">Mi Perfil</button>
+                <button onclick="cerrarSesion()" class="btn btn-danger">Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="mostrarTab('inscribir')">Inscribir Materias</button>
+            <button class="tab" onclick="mostrarTab('misMaterias')">Mis Materias</button>
+        </div>
+
+        <div id="tabInscribir" class="card">
+            <h2>Materias Disponibles</h2>
+            <div class="filtro-carrera">
+                <div id="infoCarrera"></div>
+            </div>
+            <div id="infoSemestre" class="semestre-header" style="margin-bottom: 20px;"></div>
+            <div id="materiasDisponibles"></div>
+        </div>
+
+        <div id="tabMisMaterias" class="card" style="display: none;">
+            <h2>Mis Materias Inscritas</h2>
+            <div id="misMaterias"></div>
+        </div>
+
+        <div id="mensajeFlotante" class="mensaje"></div>
+
+        <div class="footer">
+            <p>Universidad Tecnológica de los Andes - Carrera de Ingeniería Informática</p>
+            <p>Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+        import { getFirestore, collection, getDocs, doc, updateDoc, arrayUnion, arrayRemove, getDoc, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBMz2ruGqh6cLHGtUiVfzW-Z2qSZIyRdjw",
+            authDomain: "umsa-notas-feria.firebaseapp.com",
+            projectId: "umsa-notas-feria",
+            storageBucket: "umsa-notas-feria.firebasestorage.app",
+            messagingSenderId: "482099863184",
+            appId: "1:482099863184:web:666992ced15ba00ce28215"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let estudianteActual = null;
+        let estudianteDocId = null;
+        let semestreActual = 1;
+        let carreraIdActual = null;
+        let materiasAprobadas = [];
+        let todasLasMaterias = [];
+
+        function mostrarMensaje(texto, tipo) {
+            const mensajeDiv = document.getElementById('mensajeFlotante');
+            mensajeDiv.textContent = texto;
+            mensajeDiv.className = `mensaje mensaje-${tipo}`;
+            mensajeDiv.style.display = 'block';
+            setTimeout(() => mensajeDiv.style.display = 'none', 4000);
+        }
+
+        function cargarFotoPerfilUrl(fotoURL) {
+            const avatarDiv = document.getElementById('userAvatar');
+            if (!avatarDiv) return;
+            if (fotoURL && fotoURL.trim() !== '') {
+                avatarDiv.style.backgroundImage = `url(${fotoURL})`;
+                avatarDiv.style.backgroundSize = 'cover';
+                avatarDiv.style.backgroundPosition = 'center';
+                avatarDiv.textContent = '';
+            } else {
+                avatarDiv.style.backgroundImage = '';
+                avatarDiv.textContent = '👤';
+            }
+        }
+
+        async function obtenerNombreMateria(materiaId) {
+            try {
+                const docRef = doc(db, 'materias', materiaId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    return `${data.nombre} (${data.codigo})`;
+                }
+                return materiaId;
+            } catch (error) {
+                return materiaId;
+            }
+        }
+
+        async function verificarPrerrequisitos(prerrequisitos) {
+            if (!prerrequisitos || prerrequisitos.length === 0) {
+                return { cumple: true, faltantes: [] };
+            }
+            
+            const faltantes = [];
+            for (const preReq of prerrequisitos) {
+                const preReqId = preReq.id || preReq;
+                if (!materiasAprobadas.includes(preReqId)) {
+                    const nombrePreReq = await obtenerNombreMateria(preReqId);
+                    faltantes.push(nombrePreReq);
+                }
+            }
+            
+            return { cumple: faltantes.length === 0, faltantes };
+        }
+
+        async function cargarMateriasDisponibles() {
+            const container = document.getElementById('materiasDisponibles');
+            container.innerHTML = '<div class="info-cargando"><div class="loading-spinner"></div>Cargando materias...</div>';
+            
+            if (!carreraIdActual) {
+                container.innerHTML = '<p>No se ha detectado tu carrera. Completa tu perfil primero.</p>';
+                return;
+            }
+            
+            try {
+                const materiasRef = collection(db, 'materias');
+                const q = query(materiasRef, where('carreraId', '==', carreraIdActual));
+                const snapshot = await getDocs(q);
+                
+                if (snapshot.empty) {
+                    container.innerHTML = '<p>No hay materias disponibles para tu carrera.</p>';
+                    return;
+                }
+                
+                todasLasMaterias = [];
+                snapshot.forEach(doc => {
+                    todasLasMaterias.push({ id: doc.id, ...doc.data() });
+                });
+                
+                todasLasMaterias.sort((a,b) => (a.semestre || 1) - (b.semestre || 1));
+                
+                let materiasHTML = '';
+                let semestreActualMostrado = null;
+                
+                for (const materia of todasLasMaterias) {
+                    const semestreMateria = materia.semestre || 1;
+                    
+                    if (semestreActualMostrado !== semestreMateria) {
+                        semestreActualMostrado = semestreMateria;
+                        const puedeVer = semestreMateria <= semestreActual;
+                        materiasHTML += `
+                            <div class="semestre-header" style="background: ${puedeVer ? 'rgba(26,62,111,0.05)' : '#f8d7da'};">
+                                <strong>${semestreMateria}° SEMESTRE</strong>
+                                ${!puedeVer ? ' <span style="color:#dc3545;">Debes cursar semestres anteriores primero</span>' : ''}
+                            </div>
+                        `;
+                    }
+                    
+                    const yaInscrito = estudianteActual?.materias_inscritas?.includes(materia.id) || false;
+                    const yaAprobado = materiasAprobadas.includes(materia.id);
+                    
+                    if (yaAprobado) {
+                        continue;
+                    }
+                    
+                    const prerrequisitos = materia.prerrequisitos || [];
+                    const verif = await verificarPrerrequisitos(prerrequisitos);
+                    
+                    const cupoDisponible = (materia.cupo_maximo || 30) - (materia.inscritos || 0);
+                    
+                    if (yaInscrito) {
+                        materiasHTML += `
+                            <div class="materia-card" style="background: #e3f2fd;">
+                                <div class="materia-titulo">${materia.nombre} <span class="badge-inscrito">INSCRITA</span></div>
+                                <div class="materia-info">
+                                    <span>Código: ${materia.codigo}</span>
+                                    <span>Créditos: ${materia.creditos}</span>
+                                    <span>Docente: ${materia.docente || 'No asignado'}</span>
+                                    <span>Horario: ${materia.horario || 'Por definir'}</span>
+                                    <span>Cupo: ${cupoDisponible}/${materia.cupo_maximo || 30}</span>
+                                </div>
+                                <button onclick="desinscribirMateria('${materia.id}', '${materia.nombre}')" class="btn btn-danger btn-sm">Desinscribirse</button>
+                            </div>
+                        `;
+                    } else if (!verif.cumple) {
+                        materiasHTML += `
+                            <div class="materia-card" style="opacity: 0.7; background: #fff3cd;">
+                                <div class="materia-titulo">${materia.nombre} <span class="badge-bloqueado">Prerrequisito pendiente</span></div>
+                                <div class="materia-info">
+                                    <span>Código: ${materia.codigo}</span>
+                                    <span>Créditos: ${materia.creditos}</span>
+                                    <span>Docente: ${materia.docente || 'No asignado'}</span>
+                                    <span>Horario: ${materia.horario || 'Por definir'}</span>
+                                </div>
+                                <div class="prerrequisito-info">
+                                    Necesitas aprobar: ${verif.faltantes.join(', ')}
+                                </div>
+                            </div>
+                        `;
+                    } else if (semestreMateria > semestreActual) {
+                        materiasHTML += `
+                            <div class="materia-card" style="opacity: 0.7; background: #e9ecef;">
+                                <div class="materia-titulo">${materia.nombre} <span class="badge-bloqueado">Semestre superior</span></div>
+                                <div class="materia-info">
+                                    <span>Código: ${materia.codigo}</span>
+                                    <span>Créditos: ${materia.creditos}</span>
+                                    <span>Semestre: ${semestreMateria}°</span>
+                                </div>
+                                <div class="prerrequisito-info">
+                                    Esta materia es de ${semestreMateria}° semestre. Debes cursar ${semestreMateria-1}° semestre primero.
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        materiasHTML += `
+                            <div class="materia-card">
+                                <div class="materia-titulo">${materia.nombre}</div>
+                                <div class="materia-info">
+                                    <span>Código: ${materia.codigo}</span>
+                                    <span>Créditos: ${materia.creditos}</span>
+                                    <span>Docente: ${materia.docente || 'No asignado'}</span>
+                                    <span>Horario: ${materia.horario || 'Por definir'}</span>
+                                    <span class="${cupoDisponible > 0 ? 'cupo-disponible' : 'cupo-lleno'}">Cupo: ${cupoDisponible}/${materia.cupo_maximo || 30}</span>
+                                </div>
+                                <button onclick="inscribirMateria('${materia.id}', '${materia.nombre}')" class="btn btn-success btn-sm" ${cupoDisponible <= 0 ? 'disabled' : ''}>Inscribirse</button>
+                            </div>
+                        `;
+                    }
+                }
+                container.innerHTML = materiasHTML;
+            } catch (error) {
+                console.error('Error:', error);
+                container.innerHTML = '<p>Error al cargar materias</p>';
+            }
+        }
+
+        async function cargarMisMaterias() {
+            const container = document.getElementById('misMaterias');
+            container.innerHTML = '<div class="info-cargando"><div class="loading-spinner"></div>Cargando tus materias...</div>';
+            
+            try {
+                const materiasInscritas = estudianteActual?.materias_inscritas || [];
+                const materiasInscritasNoAprobadas = materiasInscritas.filter(id => !materiasAprobadas.includes(id));
+                
+                if (materiasInscritasNoAprobadas.length === 0) {
+                    container.innerHTML = '<p>No tienes materias inscritas pendientes.</p>';
+                    return;
+                }
+                
+                let materiasHTML = '';
+                for (const materiaId of materiasInscritasNoAprobadas) {
+                    const materiaRef = doc(db, 'materias', materiaId);
+                    const materiaSnap = await getDoc(materiaRef);
+                    if (materiaSnap.exists()) {
+                        const materia = materiaSnap.data();
+                        materiasHTML += `
+                            <div class="materia-card">
+                                <div class="materia-titulo">${materia.nombre}</div>
+                                <div class="materia-info">
+                                    <span>Código: ${materia.codigo}</span>
+                                    <span>Créditos: ${materia.creditos}</span>
+                                    <span>Docente: ${materia.docente || 'No asignado'}</span>
+                                    <span>Horario: ${materia.horario || 'Por definir'}</span>
+                                    <span>Semestre: ${materia.semestre}°</span>
+                                </div>
+                                <button onclick="desinscribirMateria('${materiaId}', '${materia.nombre}')" class="btn btn-danger btn-sm">Desinscribirse</button>
+                            </div>
+                        `;
+                    }
+                }
+                container.innerHTML = materiasHTML;
+            } catch (error) {
+                console.error('Error:', error);
+                container.innerHTML = '<p>Error al cargar tus materias</p>';
+            }
+        }
+
+        window.inscribirMateria = async (materiaId, materiaNombre) => {
+            if (!estudianteDocId) {
+                mostrarMensaje("Error: No se encontró tu información", "error");
+                return;
+            }
+            
+            if (materiasAprobadas.includes(materiaId)) {
+                mostrarMensaje("Esta materia ya está aprobada", "error");
+                return;
+            }
+            
+            const materia = todasLasMaterias.find(m => m.id === materiaId);
+            if (materia && materia.semestre > semestreActual) {
+                mostrarMensaje(`No puedes inscribir materias de ${materia.semestre}° semestre aún`, "error");
+                return;
+            }
+            
+            try {
+                const materiaRef = doc(db, 'materias', materiaId);
+                const materiaSnap = await getDoc(materiaRef);
+                const materiaData = materiaSnap.data();
+                
+                const cupoDisponible = (materiaData.cupo_maximo || 30) - (materiaData.inscritos || 0);
+                if (cupoDisponible <= 0) {
+                    mostrarMensaje("No hay cupos disponibles", "error");
+                    return;
+                }
+                
+                const estudianteRef = doc(db, 'estudiantes', estudianteDocId);
+                await updateDoc(estudianteRef, {
+                    materias_inscritas: arrayUnion(materiaId)
+                });
+                
+                await updateDoc(materiaRef, {
+                    inscritos: (materiaData.inscritos || 0) + 1
+                });
+                
+                estudianteActual.materias_inscritas = [...(estudianteActual.materias_inscritas || []), materiaId];
+                
+                mostrarMensaje(`✅ Inscrito a ${materiaNombre}`, "exito");
+                await cargarMateriasDisponibles();
+                await cargarMisMaterias();
+                
+            } catch (error) {
+                console.error(error);
+                mostrarMensaje("Error al inscribir", "error");
+            }
+        };
+
+        window.desinscribirMateria = async (materiaId, materiaNombre) => {
+            if (!estudianteDocId) return;
+            
+            if (confirm(`¿Desinscribirte de ${materiaNombre}?`)) {
+                try {
+                    const materiaRef = doc(db, 'materias', materiaId);
+                    const materiaSnap = await getDoc(materiaRef);
+                    
+                    const estudianteRef = doc(db, 'estudiantes', estudianteDocId);
+                    await updateDoc(estudianteRef, {
+                        materias_inscritas: arrayRemove(materiaId)
+                    });
+                    
+                    if (materiaSnap.exists()) {
+                        await updateDoc(materiaRef, {
+                            inscritos: Math.max(0, (materiaSnap.data().inscritos || 0) - 1)
+                        });
+                    }
+                    
+                    estudianteActual.materias_inscritas = (estudianteActual.materias_inscritas || []).filter(id => id !== materiaId);
+                    
+                    mostrarMensaje(`❌ Desinscrito de ${materiaNombre}`, "exito");
+                    await cargarMateriasDisponibles();
+                    await cargarMisMaterias();
+                    
+                } catch (error) {
+                    mostrarMensaje("Error al desinscribir", "error");
+                }
+            }
+        };
+
+        window.mostrarTab = (tab) => {
+            const tabInscribir = document.getElementById('tabInscribir');
+            const tabMisMaterias = document.getElementById('tabMisMaterias');
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            if (tab === 'inscribir') {
+                tabInscribir.style.display = 'block';
+                tabMisMaterias.style.display = 'none';
+                tabs[0].classList.add('active');
+                cargarMateriasDisponibles();
+            } else {
+                tabInscribir.style.display = 'none';
+                tabMisMaterias.style.display = 'block';
+                tabs[1].classList.add('active');
+                cargarMisMaterias();
+            }
+        };
+
+        async function obtenerNombreCarrera(carreraId) {
+            try {
+                const carreraRef = doc(db, 'carreras', carreraId);
+                const carreraSnap = await getDoc(carreraRef);
+                if (carreraSnap.exists()) {
+                    return carreraSnap.data().nombre;
+                }
+                return carreraId;
+            } catch (error) {
+                return carreraId;
+            }
+        }
+
+        window.cerrarSesion = async () => {
+            await signOut(auth);
+            window.location.href = 'login.html';
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const estudiantesRef = collection(db, 'estudiantes');
+            const q = query(estudiantesRef, where('email', '==', user.email));
+            const querySnapshot = await getDocs(q);
+            
+            if (!querySnapshot.empty) {
+                querySnapshot.forEach(doc => {
+                    estudianteDocId = doc.id;
+                    estudianteActual = { id: doc.id, ...doc.data() };
+                });
+                
+                semestreActual = estudianteActual.semestre_actual || 1;
+                carreraIdActual = estudianteActual.carreraId;
+                materiasAprobadas = estudianteActual.materias_aprobadas || [];
+                
+                const nombreCarrera = await obtenerNombreCarrera(carreraIdActual);
+                
+                document.getElementById('userName').textContent = estudianteActual.nombre || 'Estudiante';
+                document.getElementById('userCarnet').innerHTML = `Carnet: ${estudianteActual.ci || 'No registrado'}`;
+                document.getElementById('userCarrera').innerHTML = `${nombreCarrera}`;
+                document.getElementById('userSemestre').innerHTML = `${semestreActual}° Semestre`;
+                document.getElementById('infoCarrera').innerHTML = `
+                    <strong>Tu Carrera:</strong> ${nombreCarrera}<br>
+                    <strong>Semestre actual:</strong> ${semestreActual}° Semestre
+                `;
+                document.getElementById('infoSemestre').innerHTML = `
+                    <strong>Información de inscripción:</strong><br>
+                    <small>Materias aprobadas: ${materiasAprobadas.length}</small>
+                `;
+                
+                cargarFotoPerfilUrl(estudianteActual.fotoURL);
+                cargarMateriasDisponibles();
+            } else {
+                document.getElementById('userName').textContent = user.email;
+                document.getElementById('userCarnet').innerHTML = 'Carnet: No registrado';
+                document.getElementById('infoCarrera').innerHTML = `
+                    <strong style="color:#dc3545;">Completa tu perfil primero</strong><br>
+                    <small>Ve a "Mi Perfil" para seleccionar tu carrera</small>
+                `;
+                document.getElementById('materiasDisponibles').innerHTML = '<p>Completa tu perfil para ver las materias disponibles.</p>';
+            }
+        });
+    </script>
+</body>
+</html>

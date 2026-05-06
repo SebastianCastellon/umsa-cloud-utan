@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTAN - Universidad Tecnológica de los Andes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1A3E6F, #C9A03D);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo h2 {
+            color: #1A3E6F;
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #C9A03D;
+        }
+
+        .btn-login-nav {
+            background: #1A3E6F;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-login-nav:hover {
+            background: #C9A03D;
+            transform: translateY(-2px);
+            color: #1A3E6F;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 50px 50px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content .highlight {
+            color: #C9A03D;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #C9A03D;
+            color: #1A3E6F;
+            padding: 12px 35px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #b8860b;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 12px 35px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            border: 2px solid white;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 200px;
+            color: #C9A03D;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 50px;
+            background: white;
+        }
+
+        .section-dark {
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1A3E6F;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* Beneficios Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .benefit-icon i {
+            font-size: 40px;
+            color: #C9A03D;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #1A3E6F;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Seguridad Grid */
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .security-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .security-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .security-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .security-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #1A3E6F;
+        }
+
+        .security-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .cert-badge {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            color: white;
+            padding: 60px 50px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #C9A03D;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        /* Testimonios */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1A3E6F, #C9A03D);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .testimonial-author h5 {
+            color: #1A3E6F;
+            font-size: 1rem;
+        }
+
+        .testimonial-author p {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0f0c29, #1A3E6F);
+            color: white;
+            text-align: center;
+            padding: 80px 50px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f0c29;
+            color: rgba(255,255,255,0.7);
+            padding: 50px 50px 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column p {
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            color: #C9A03D;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #C9A03D;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 120px 20px 50px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-icon {
+                font-size: 120px;
+            }
+            
+            .section {
+                padding: 50px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-img">U</div>
+            <h2>UTAN</h2>
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#seguridad">Seguridad</a>
+            <a href="#testimonios">Testimonios</a>
+            <a href="login.html" class="btn-login-nav"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Educación de <span class="highlight">Excelencia</span><br>Innovación y Tecnología</h1>
+            <p>La Universidad Tecnológica de los Andes forma profesionales líderes con visión global, combinando rigor académico y tecnología de vanguardia para transformar el futuro.</p>
+            <div class="hero-buttons">
+                <a href="login.html" class="btn-primary"><i class="fas fa-graduation-cap"></i> Acceder al Sistema</a>
+                <a href="#beneficios" class="btn-secondary"><i class="fas fa-info-circle"></i> Conocer Más</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-university hero-icon"></i>
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+    <section id="beneficios" class="section">
+        <div class="container">
+            <h2 class="section-title">¿Por qué estudiar en UTAN?</h2>
+            <p class="section-subtitle">Beneficios exclusivos para nuestros estudiantes</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Plataforma Cloud</h3>
+                    <p>Accede a tu historial académico, notas y certificados desde cualquier lugar, en cualquier momento, con total seguridad.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Seguimiento Académico</h3>
+                    <p>Monitorea tu progreso en tiempo real con gráficos interactivos y reportes personalizados de rendimiento.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certificación Internacional</h3>
+                    <p>Certificados con validez internacional respaldados por estándares ISO, reconocidos en más de 160 países.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Docentes Calificados</h3>
+                    <p>Más del 80% de nuestros docentes cuentan con maestría y doctorado de universidades de prestigio mundial.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Bolsa de Trabajo</h3>
+                    <p>Convenios con más de 200 empresas para prácticas profesionales y oportunidades laborales exclusivas.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Intercambio Internacional</h3>
+                    <p>Programas de movilidad estudiantil con universidades aliadas en Europa, América y Asia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seguridad Section -->
+    <section id="seguridad" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Seguridad y Protección de Datos</h2>
+            <p class="section-subtitle">Tu información está protegida con los más altos estándares internacionales</p>
+            
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">🔒</div>
+                    <h4>ISO/IEC 27001:2022</h4>
+                    <p>Sistema de Gestión de Seguridad de la Información certificado, garantizando la confidencialidad e integridad de tus datos.</p>
+                    <span class="cert-badge">Certificado 2026</span>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">☁️</div>
+                    <h4>ISO/IEC 27017:2015</h4>
+                    <p>Controles de seguridad específicos para servicios en la nube, asegurando tu información en entornos cloud.</p>
+                    <span class="cert-badge">Certificado 2026</span>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">🛡️</div>
+                    <h4>ISO 27701:2019</h4>
+                    <p>Gestión de la privacidad de la información, cumpliendo con normativas internacionales de protección de datos.</p>
+                    <span class="cert-badge">Certificado 2026</span>
+                </div>
+                
+                <div class="security-card">
+                    <div class="security-icon">🔐</div>
+                    <h4>Cifrado de Extremo a Extremo</h4>
+                    <p>Toda la información transmitida está protegida con cifrado TLS 1.3 y almacenada con encriptación AES-256.</p>
+                    <span class="cert-badge">Máxima Seguridad</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; text-align: center;">
+                <p style="color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-check-circle" style="color: #28a745;"></i> Auditorías anuales por entidades certificadoras internacionales
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Años de Excelencia</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8,000+</div>
+                    <div class="stat-label">Estudiantes Activos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Carreras Acreditadas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Tasa de Empleabilidad</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios Section -->
+    <section id="testimonios" class="section">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros estudiantes</h2>
+            <p class="section-subtitle">Historias de éxito de nuestra comunidad académica</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "La plataforma académica de UTAN me ha permitido seguir mi carrera desde cualquier lugar. La seguridad y confiabilidad del sistema es excelente."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MG</div>
+                        <div>
+                            <h5>María González</h5>
+                            <p>Ingeniería Informática - 8vo Semestre</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Los docentes son de primer nivel y la malla curricular está actualizada con las demandas del mercado laboral actual."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">CR</div>
+                        <div>
+                            <h5>Carlos Rodríguez</h5>
+                            <p>Ingeniería de Sistemas - Egresado</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Gracias al programa de intercambio pude estudiar un semestre en España. Una experiencia que transformó mi vida profesional."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AM</div>
+                        <div>
+                            <h5>Ana Lucía Méndez</h5>
+                            <p>Ingeniería Comercial - 6to Semestre</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>¡Forma parte de nuestra comunidad académica!</h2>
+            <p>Accede al sistema de gestión académica y comienza a gestionar tu historial universitario de manera segura y eficiente.</p>
+            <a href="login.html" class="btn-primary" style="background: white; color: #1A3E6F;"><i class="fas fa-arrow-right"></i> Ingresar al Sistema</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>UTAN</h4>
+                <p>Universidad Tecnológica de los Andes<br>
+                Formando líderes con excelencia académica y vocación de servicio a la sociedad.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Enlaces Rápidos</h4>
+                <p><a href="#inicio">Inicio</a></p>
+                <p><a href="#beneficios">Beneficios</a></p>
+                <p><a href="#seguridad">Seguridad</a></p>
+                <p><a href="login.html">Acceso al Sistema</a></p>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Av. de las Américas Nº 123, La Paz - Bolivia</p>
+                <p><i class="fas fa-phone"></i> +591 2 1234567</p>
+                <p><i class="fas fa-envelope"></i> info@utan.edu.bo</p>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Certificaciones</h4>
+                <p>✅ ISO 27001:2022</p>
+                <p>✅ ISO 27017:2015</p>
+                <p>✅ ISO 27701:2019</p>
+                <p>✅ RNE Acreditación</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Universidad Tecnológica de los Andes - Todos los derechos reservados</p>
+            <p>Sistema certificado bajo estándares internacionales de seguridad</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para los enlaces del navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animación de números en stats (efecto de conteo)
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const element = entry.target;
+                    const targetNumber = element.textContent;
+                    const numericValue = parseInt(targetNumber);
+                    
+                    if (!isNaN(numericValue)) {
+                        let currentNumber = 0;
+                        const increment = numericValue / 50;
+                        const timer = setInterval(() => {
+                            currentNumber += increment;
+                            if (currentNumber >= numericValue) {
+                                element.textContent = targetNumber;
+                                clearInterval(timer);
+                            } else {
+                                element.textContent = Math.floor(currentNumber);
+                            }
+                        }, 30);
+                    } else if (targetNumber.includes('+')) {
+                        const num = parseInt(targetNumber);
+                        if (!isNaN(num)) {
+                            let currentNumber = 0;
+                            const increment = num / 50;
+                            const timer = setInterval(() => {
+                                currentNumber += increment;
+                                if (currentNumber >= num) {
+                                    element.textContent = targetNumber;
+                                    clearInterval(timer);
+                                } else {
+                                    element.textContent = Math.floor(currentNumber) + '+';
+                                }
+                            }, 30);
+                        }
+                    }
+                    observer.unobserve(element);
+                }
+            });
+        }, observerOptions);
+        
+        statNumbers.forEach(stat => {
+            observer.observe(stat);
+        });
+        
+        // Efecto de aparición en scroll
+        const fadeElements = document.querySelectorAll('.benefit-card, .security-card, .testimonial-card');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        fadeElements.forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'all 0.6s ease';
+            fadeObserver.observe(element);
+        });
+    </script>
+</body>
+</html>
