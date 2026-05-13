@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - UTAN</title>
+    <title>Login - CloudTech</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            background: linear-gradient(135deg, #0B5D2A 0%, #1E7A34 50%, #39A845 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -18,12 +18,13 @@
             padding: 20px;
         }
         .header {
-            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34, #39A845);
             border-radius: 20px;
             padding: 20px;
             margin-bottom: 30px;
             text-align: center;
             color: white;
+            box-shadow: 0 4px 15px rgba(11, 93, 42, 0.3);
         }
         .logo-universidad {
             width: 80px;
@@ -41,11 +42,11 @@
             background: white;
             border-radius: 24px;
             padding: 35px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 40px rgba(11, 93, 42, 0.2);
         }
         .login-card h2 {
             text-align: center;
-            color: #1A3E6F;
+            color: #0B5D2A;
             margin-bottom: 25px;
             font-size: 1.8rem;
             font-weight: 700;
@@ -65,11 +66,12 @@
             border-radius: 12px;
             font-size: 15px;
             font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
         }
         .input-group input:focus {
             outline: none;
-            border-color: #1A3E6F;
-            box-shadow: 0 0 0 3px rgba(26,62,111,0.1);
+            border-color: #39A845;
+            box-shadow: 0 0 0 3px rgba(57, 168, 69, 0.1);
         }
         .password-container {
             position: relative;
@@ -87,14 +89,15 @@
             font-size: 18px;
             color: #888;
             user-select: none;
+            transition: color 0.3s;
         }
         .toggle-eye:hover {
-            color: #1A3E6F;
+            color: #1E7A34;
         }
         .btn-login {
             width: 100%;
             padding: 14px;
-            background: #1A3E6F;
+            background: linear-gradient(135deg, #1E7A34, #39A845);
             color: white;
             border: none;
             border-radius: 12px;
@@ -104,7 +107,11 @@
             margin-top: 10px;
             transition: all 0.3s;
         }
-        .btn-login:hover { background: #0D2440; transform: translateY(-2px); }
+        .btn-login:hover { 
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(11, 93, 42, 0.3);
+        }
         .error-msg {
             background: #f8d7da;
             color: #721c24;
@@ -119,37 +126,49 @@
             text-align: center;
             margin-top: 30px;
             font-size: 0.7rem;
-            color: rgba(255,255,255,0.5);
+            color: rgba(255,255,255,0.7);
+        }
+        .footer a {
+            color: #C9A03D;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .cloud-icon {
+            font-size: 14px;
+            margin-right: 5px;
         }
     </style>
 </head>
 <body>
     <div class="login-container">
         <div class="header">
-            <img src="Logo utan.png" alt="UTAN" class="logo-universidad" id="logoUniversidad">
-            <h1>Universidad Tecnológica de los Andes</h1>
-            <p>Sistema de Gestión Académica</p>
+            <img src="logo cloutech.png" alt="CloudTech" class="logo-universidad" id="logoUniversidad">
+            <h1>CloudTech - Universidad Cloud</h1>
+            <p>Sistema de Gestión Académica en la Nube</p>
         </div>
 
         <div class="login-card">
-            <h2>Iniciar Sesión</h2>
+            <h2><i class="fas fa-cloud-upload-alt cloud-icon"></i> Acceso a la Nube</h2>
             <div id="errorMsg" class="error-msg"></div>
             <div class="input-group">
-                <label>Correo electrónico</label>
-                <input type="email" id="email" placeholder="tucorreo@utan.edu">
+                <label><i class="fas fa-envelope"></i> Correo Cloud</label>
+                <input type="email" id="email" placeholder="tuemail@cloudtech.edu">
             </div>
             <div class="input-group">
-                <label>Contraseña</label>
+                <label><i class="fas fa-lock"></i> Contraseña Cloud</label>
                 <div class="password-container">
                     <input type="password" id="password" placeholder="••••••••">
                     <i class="toggle-eye fas fa-eye" id="togglePassword"></i>
                 </div>
             </div>
-            <button id="loginButton" class="btn-login">Ingresar</button>
+            <button id="loginButton" class="btn-login"><i class="fas fa-cloud-upload-alt"></i> INGRESAR</button>
         </div>
 
         <div class="footer">
-            <p>Universidad Tecnológica de los Andes - Sistema certificado ISO 27001</p>
+            <p><i class="fas fa-shield-alt"></i> CloudTech - Infraestructura Cloud Segura</p>
+            <p>Sistema certificado ISO 27001 | ISO 27017 | Protección de Datos Cloud</p>
         </div>
     </div>
 
@@ -187,7 +206,7 @@
                 const querySnapshot = await db.collection('admins').where('email', '==', email).get();
                 return !querySnapshot.empty;
             } catch (error) { 
-                console.error('Error verificando admin:', error);
+                console.error('Error verificando admin cloud:', error);
                 return false; 
             }
         }
@@ -199,7 +218,7 @@
             errorDiv.style.display = 'none';
             
             if (!email || !password) {
-                errorDiv.textContent = 'Completa todos los campos';
+                errorDiv.textContent = 'Completa todos los campos cloud';
                 errorDiv.style.display = 'block';
                 return;
             }
@@ -208,7 +227,7 @@
                 // Mostrar carga
                 const loginBtn = document.getElementById('loginButton');
                 const textoOriginal = loginBtn.textContent;
-                loginBtn.textContent = 'Ingresando...';
+                loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Accediendo a la nube...';
                 loginBtn.disabled = true;
                 
                 await auth.signInWithEmailAndPassword(email, password);
@@ -223,19 +242,31 @@
                     window.location.href = 'estudiantes.html';
                 }
             } catch (error) {
-                let mensaje = 'Error al iniciar sesión';
-                if (error.code === 'auth/user-not-found') mensaje = 'Usuario no encontrado';
-                if (error.code === 'auth/wrong-password') mensaje = 'Contraseña incorrecta';
-                if (error.code === 'auth/invalid-email') mensaje = 'Correo electrónico inválido';
+                let mensaje = 'Error al acceder a la nube cloud';
+                if (error.code === 'auth/user-not-found') mensaje = 'Usuario cloud no encontrado';
+                if (error.code === 'auth/wrong-password') mensaje = 'Contraseña cloud incorrecta';
+                if (error.code === 'auth/invalid-email') mensaje = 'Correo cloud inválido';
                 errorDiv.textContent = mensaje;
                 errorDiv.style.display = 'block';
                 
                 // Restaurar botón
                 const loginBtn = document.getElementById('loginButton');
-                loginBtn.textContent = 'Ingresar';
+                loginBtn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Acceder a la Nube';
                 loginBtn.disabled = false;
             }
         };
+
+        // Presionar Enter para enviar
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginButton').click();
+            }
+        });
+        document.getElementById('email').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginButton').click();
+            }
+        });
     </script>
 </body>
 </html>

@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscripciones - UTAN</title>
+    <title>Inscripciones - CloudTech</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="gacbot.css">
     <style>
         * {
             margin: 0;
@@ -14,7 +15,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            background: linear-gradient(135deg, #0B5D2A 0%, #1E7A34 50%, #39A845 100%);
             min-height: 100vh;
             padding: 20px;
         }
@@ -25,12 +26,13 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34, #39A845);
             border-radius: 20px;
             padding: 20px;
             margin-bottom: 20px;
             text-align: center;
             color: white;
+            box-shadow: 0 4px 15px rgba(11, 93, 42, 0.3);
         }
 
         .logo-umsa {
@@ -75,7 +77,7 @@
         .user-avatar {
             width: 50px;
             height: 50px;
-            background: #1A3E6F;
+            background: #1E7A34;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -88,7 +90,7 @@
         }
 
         .btn {
-            background: #1A3E6F;
+            background: #1E7A34;
             color: white;
             border: none;
             padding: 10px 20px;
@@ -101,16 +103,16 @@
         }
 
         .btn:hover {
-            background: #0D2440;
+            background: #0B5D2A;
             transform: translateY(-2px);
         }
 
         .btn-success {
-            background: #28a745;
+            background: #39A845;
         }
 
         .btn-success:hover {
-            background: #1e7e34;
+            background: #1E7A34;
         }
 
         .btn-danger {
@@ -137,28 +139,30 @@
         .card h2 {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #1a1a2e;
+            color: #0B5D2A;
             margin-bottom: 15px;
-            border-left: 4px solid #C9A03D;
+            border-left: 4px solid #39A845;
             padding-left: 15px;
         }
 
         .materia-card {
-            border: 1px solid #e0e0e0;
+            border: 1px solid #7BC96F;
             border-radius: 16px;
             margin-bottom: 15px;
             padding: 16px;
             transition: all 0.2s;
+            background: #F3FFF5;
         }
 
         .materia-card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(11, 93, 42, 0.15);
+            transform: translateX(5px);
         }
 
         .materia-titulo {
             font-size: 1rem;
             font-weight: bold;
-            color: #1A3E6F;
+            color: #0B5D2A;
             margin-bottom: 10px;
         }
 
@@ -172,13 +176,13 @@
         }
 
         .materia-info span {
-            background: #f0f0f0;
+            background: #DFF3E2;
             padding: 4px 10px;
             border-radius: 15px;
         }
 
         .cupo-disponible {
-            color: #28a745;
+            color: #39A845;
             font-weight: bold;
         }
 
@@ -188,7 +192,7 @@
         }
 
         .badge-inscrito {
-            background: #28a745;
+            background: #39A845;
             color: white;
             padding: 3px 10px;
             border-radius: 15px;
@@ -236,9 +240,9 @@
         }
 
         .mensaje-exito {
-            background: #d4edda;
-            color: #155724;
-            border-left: 4px solid #28a745;
+            background: #DFF3E2;
+            color: #0B5D2A;
+            border-left: 4px solid #39A845;
         }
 
         .mensaje-error {
@@ -251,7 +255,7 @@
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
-            border-bottom: 2px solid #e0e0e0;
+            border-bottom: 2px solid #7BC96F;
             flex-wrap: wrap;
             background: white;
             padding: 0 10px;
@@ -272,13 +276,13 @@
         }
 
         .tab:hover {
-            color: #C9A03D;
-            background: rgba(201, 160, 61, 0.1);
+            color: #39A845;
+            background: rgba(57, 168, 69, 0.1);
         }
 
         .tab.active {
-            color: #C9A03D;
-            border-bottom: 3px solid #C9A03D;
+            color: #0B5D2A;
+            border-bottom: 3px solid #39A845;
             font-weight: bold;
             background: transparent;
         }
@@ -290,34 +294,35 @@
         }
 
         .semestre-header {
-            background: rgba(26, 62, 111, 0.05);
+            background: rgba(57, 168, 69, 0.05);
             padding: 10px 15px;
             border-radius: 12px;
             margin: 15px 0 10px 0;
-            border-left: 4px solid #1A3E6F;
+            border-left: 4px solid #1E7A34;
         }
 
         .filtro-carrera {
-            background: #f8f9fa;
+            background: #F3FFF5;
             padding: 15px;
             border-radius: 12px;
             margin-bottom: 20px;
+            border: 1px solid #7BC96F;
         }
 
         .footer {
             text-align: center;
             padding: 20px;
             font-size: 0.75rem;
-            color: rgba(255,255,255,0.6);
-            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.8);
+            border-top: 1px solid rgba(255,255,255,0.2);
             margin-top: 20px;
         }
 
         .loading-spinner {
             width: 40px;
             height: 40px;
-            border: 4px solid #e0e0e0;
-            border-top-color: #1A3E6F;
+            border: 4px solid #DFF3E2;
+            border-top-color: #1E7A34;
             border-radius: 50%;
             display: inline-block;
             animation: spin 1s linear infinite;
@@ -351,9 +356,9 @@
 <body>
     <div class="container">
         <div class="header">
-            <img src="Logo UTAN.png" alt="UTAN" class="logo-umsa" onerror="this.style.display='none'">
-            <h1>Universidad Tecnológica de los Andes</h1>
-            <p>UTAN · Sistema de Gestión Académica</p>
+            <img src="Logo UTAN.png" alt="CloudTech" class="logo-umsa" onerror="this.style.display='none'">
+            <h1>CloudTech - Universidad Tecnológica en la Nube</h1>
+            <p>CloudTech · Sistema de Gestión Académica Cloud</p>
         </div>
 
         <div class="user-bar">
@@ -362,8 +367,8 @@
                 <div>
                     <h3 id="userName" style="margin:0">Cargando...</h3>
                     <p id="userCarnet" style="margin:5px 0 0; font-size:12px; color:#666;"></p>
-                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#C9A03D; font-weight:bold;"></p>
-                    <p id="userSemestre" style="margin:5px 0 0; font-size:12px; color:#1A3E6F; font-weight:bold;"></p>
+                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#39A845; font-weight:bold;"></p>
+                    <p id="userSemestre" style="margin:5px 0 0; font-size:12px; color:#0B5D2A; font-weight:bold;"></p>
                 </div>
             </div>
             <div style="display: flex; gap: 10px;">
@@ -374,12 +379,12 @@
         </div>
 
         <div class="tabs">
-            <button class="tab active" onclick="mostrarTab('inscribir')">Inscribir Materias</button>
-            <button class="tab" onclick="mostrarTab('misMaterias')">Mis Materias</button>
+            <button class="tab active" onclick="mostrarTab('inscribir')">Inscribir Materias Cloud</button>
+            <button class="tab" onclick="mostrarTab('misMaterias')">Mis Materias Cloud</button>
         </div>
 
         <div id="tabInscribir" class="card">
-            <h2>Materias Disponibles</h2>
+            <h2>Materias Disponibles en la Nube</h2>
             <div class="filtro-carrera">
                 <div id="infoCarrera"></div>
             </div>
@@ -388,15 +393,15 @@
         </div>
 
         <div id="tabMisMaterias" class="card" style="display: none;">
-            <h2>Mis Materias Inscritas</h2>
+            <h2>Mis Materias Inscritas en Cloud</h2>
             <div id="misMaterias"></div>
         </div>
 
         <div id="mensajeFlotante" class="mensaje"></div>
 
         <div class="footer">
-            <p>Universidad Tecnológica de los Andes - Carrera de Ingeniería Informática</p>
-            <p>Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001</p>
+            <p>CloudTech - Carrera de Ingeniería Cloud Computing</p>
+            <p>Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001 | ISO 27017</p>
         </div>
     </div>
 
@@ -480,7 +485,7 @@
 
         async function cargarMateriasDisponibles() {
             const container = document.getElementById('materiasDisponibles');
-            container.innerHTML = '<div class="info-cargando"><div class="loading-spinner"></div>Cargando materias...</div>';
+            container.innerHTML = '<div class="info-cargando"><div class="loading-spinner"></div>Cargando materias cloud...</div>';
             
             if (!carreraIdActual) {
                 container.innerHTML = '<p>No se ha detectado tu carrera. Completa tu perfil primero.</p>';
@@ -514,8 +519,8 @@
                         semestreActualMostrado = semestreMateria;
                         const puedeVer = semestreMateria <= semestreActual;
                         materiasHTML += `
-                            <div class="semestre-header" style="background: ${puedeVer ? 'rgba(26,62,111,0.05)' : '#f8d7da'};">
-                                <strong>${semestreMateria}° SEMESTRE</strong>
+                            <div class="semestre-header" style="background: ${puedeVer ? 'rgba(57,168,69,0.05)' : '#f8d7da'};">
+                                <strong>${semestreMateria}° SEMESTRE CLOUD</strong>
                                 ${!puedeVer ? ' <span style="color:#dc3545;">Debes cursar semestres anteriores primero</span>' : ''}
                             </div>
                         `;
@@ -535,14 +540,14 @@
                     
                     if (yaInscrito) {
                         materiasHTML += `
-                            <div class="materia-card" style="background: #e3f2fd;">
-                                <div class="materia-titulo">${materia.nombre} <span class="badge-inscrito">INSCRITA</span></div>
+                            <div class="materia-card" style="background: #DFF3E2;">
+                                <div class="materia-titulo">${materia.nombre} <span class="badge-inscrito">INSCRITA EN CLOUD</span></div>
                                 <div class="materia-info">
                                     <span>Código: ${materia.codigo}</span>
-                                    <span>Créditos: ${materia.creditos}</span>
-                                    <span>Docente: ${materia.docente || 'No asignado'}</span>
-                                    <span>Horario: ${materia.horario || 'Por definir'}</span>
-                                    <span>Cupo: ${cupoDisponible}/${materia.cupo_maximo || 30}</span>
+                                    <span>Créditos Cloud: ${materia.creditos}</span>
+                                    <span>Docente Cloud: ${materia.docente || 'No asignado'}</span>
+                                    <span>Horario Cloud: ${materia.horario || 'Por definir'}</span>
+                                    <span>Cupo Cloud: ${cupoDisponible}/${materia.cupo_maximo || 30}</span>
                                 </div>
                                 <button onclick="desinscribirMateria('${materia.id}', '${materia.nombre}')" class="btn btn-danger btn-sm">Desinscribirse</button>
                             </div>
@@ -550,29 +555,29 @@
                     } else if (!verif.cumple) {
                         materiasHTML += `
                             <div class="materia-card" style="opacity: 0.7; background: #fff3cd;">
-                                <div class="materia-titulo">${materia.nombre} <span class="badge-bloqueado">Prerrequisito pendiente</span></div>
+                                <div class="materia-titulo">${materia.nombre} <span class="badge-bloqueado">Prerrequisito Cloud pendiente</span></div>
                                 <div class="materia-info">
                                     <span>Código: ${materia.codigo}</span>
-                                    <span>Créditos: ${materia.creditos}</span>
-                                    <span>Docente: ${materia.docente || 'No asignado'}</span>
-                                    <span>Horario: ${materia.horario || 'Por definir'}</span>
+                                    <span>Créditos Cloud: ${materia.creditos}</span>
+                                    <span>Docente Cloud: ${materia.docente || 'No asignado'}</span>
+                                    <span>Horario Cloud: ${materia.horario || 'Por definir'}</span>
                                 </div>
                                 <div class="prerrequisito-info">
-                                    Necesitas aprobar: ${verif.faltantes.join(', ')}
+                                    Necesitas aprobar en la nube: ${verif.faltantes.join(', ')}
                                 </div>
                             </div>
                         `;
                     } else if (semestreMateria > semestreActual) {
                         materiasHTML += `
                             <div class="materia-card" style="opacity: 0.7; background: #e9ecef;">
-                                <div class="materia-titulo">${materia.nombre} <span class="badge-bloqueado">Semestre superior</span></div>
+                                <div class="materia-titulo">${materia.nombre} <span class="badge-bloqueado">Semestre Cloud superior</span></div>
                                 <div class="materia-info">
                                     <span>Código: ${materia.codigo}</span>
-                                    <span>Créditos: ${materia.creditos}</span>
-                                    <span>Semestre: ${semestreMateria}°</span>
+                                    <span>Créditos Cloud: ${materia.creditos}</span>
+                                    <span>Semestre Cloud: ${semestreMateria}°</span>
                                 </div>
                                 <div class="prerrequisito-info">
-                                    Esta materia es de ${semestreMateria}° semestre. Debes cursar ${semestreMateria-1}° semestre primero.
+                                    Esta materia cloud es de ${semestreMateria}° semestre. Debes cursar ${semestreMateria-1}° semestre primero.
                                 </div>
                             </div>
                         `;
@@ -582,12 +587,12 @@
                                 <div class="materia-titulo">${materia.nombre}</div>
                                 <div class="materia-info">
                                     <span>Código: ${materia.codigo}</span>
-                                    <span>Créditos: ${materia.creditos}</span>
-                                    <span>Docente: ${materia.docente || 'No asignado'}</span>
-                                    <span>Horario: ${materia.horario || 'Por definir'}</span>
-                                    <span class="${cupoDisponible > 0 ? 'cupo-disponible' : 'cupo-lleno'}">Cupo: ${cupoDisponible}/${materia.cupo_maximo || 30}</span>
+                                    <span>Créditos Cloud: ${materia.creditos}</span>
+                                    <span>Docente Cloud: ${materia.docente || 'No asignado'}</span>
+                                    <span>Horario Cloud: ${materia.horario || 'Por definir'}</span>
+                                    <span class="${cupoDisponible > 0 ? 'cupo-disponible' : 'cupo-lleno'}">Cupo Cloud: ${cupoDisponible}/${materia.cupo_maximo || 30}</span>
                                 </div>
-                                <button onclick="inscribirMateria('${materia.id}', '${materia.nombre}')" class="btn btn-success btn-sm" ${cupoDisponible <= 0 ? 'disabled' : ''}>Inscribirse</button>
+                                <button onclick="inscribirMateria('${materia.id}', '${materia.nombre}')" class="btn btn-success btn-sm" ${cupoDisponible <= 0 ? 'disabled' : ''}>Inscribirse en Cloud</button>
                             </div>
                         `;
                     }
@@ -595,20 +600,20 @@
                 container.innerHTML = materiasHTML;
             } catch (error) {
                 console.error('Error:', error);
-                container.innerHTML = '<p>Error al cargar materias</p>';
+                container.innerHTML = '<p>Error al cargar materias cloud</p>';
             }
         }
 
         async function cargarMisMaterias() {
             const container = document.getElementById('misMaterias');
-            container.innerHTML = '<div class="info-cargando"><div class="loading-spinner"></div>Cargando tus materias...</div>';
+            container.innerHTML = '<div class="info-cargando"><div class="loading-spinner"></div>Cargando tus materias cloud...</div>';
             
             try {
                 const materiasInscritas = estudianteActual?.materias_inscritas || [];
                 const materiasInscritasNoAprobadas = materiasInscritas.filter(id => !materiasAprobadas.includes(id));
                 
                 if (materiasInscritasNoAprobadas.length === 0) {
-                    container.innerHTML = '<p>No tienes materias inscritas pendientes.</p>';
+                    container.innerHTML = '<p>No tienes materias cloud inscritas pendientes.</p>';
                     return;
                 }
                 
@@ -623,10 +628,10 @@
                                 <div class="materia-titulo">${materia.nombre}</div>
                                 <div class="materia-info">
                                     <span>Código: ${materia.codigo}</span>
-                                    <span>Créditos: ${materia.creditos}</span>
-                                    <span>Docente: ${materia.docente || 'No asignado'}</span>
-                                    <span>Horario: ${materia.horario || 'Por definir'}</span>
-                                    <span>Semestre: ${materia.semestre}°</span>
+                                    <span>Créditos Cloud: ${materia.creditos}</span>
+                                    <span>Docente Cloud: ${materia.docente || 'No asignado'}</span>
+                                    <span>Horario Cloud: ${materia.horario || 'Por definir'}</span>
+                                    <span>Semestre Cloud: ${materia.semestre}°</span>
                                 </div>
                                 <button onclick="desinscribirMateria('${materiaId}', '${materia.nombre}')" class="btn btn-danger btn-sm">Desinscribirse</button>
                             </div>
@@ -636,7 +641,7 @@
                 container.innerHTML = materiasHTML;
             } catch (error) {
                 console.error('Error:', error);
-                container.innerHTML = '<p>Error al cargar tus materias</p>';
+                container.innerHTML = '<p>Error al cargar tus materias cloud</p>';
             }
         }
 
@@ -647,13 +652,13 @@
             }
             
             if (materiasAprobadas.includes(materiaId)) {
-                mostrarMensaje("Esta materia ya está aprobada", "error");
+                mostrarMensaje("Esta materia cloud ya está aprobada", "error");
                 return;
             }
             
             const materia = todasLasMaterias.find(m => m.id === materiaId);
             if (materia && materia.semestre > semestreActual) {
-                mostrarMensaje(`No puedes inscribir materias de ${materia.semestre}° semestre aún`, "error");
+                mostrarMensaje(`No puedes inscribir materias cloud de ${materia.semestre}° semestre aún`, "error");
                 return;
             }
             
@@ -664,7 +669,7 @@
                 
                 const cupoDisponible = (materiaData.cupo_maximo || 30) - (materiaData.inscritos || 0);
                 if (cupoDisponible <= 0) {
-                    mostrarMensaje("No hay cupos disponibles", "error");
+                    mostrarMensaje("No hay cupos disponibles en la nube", "error");
                     return;
                 }
                 
@@ -679,20 +684,20 @@
                 
                 estudianteActual.materias_inscritas = [...(estudianteActual.materias_inscritas || []), materiaId];
                 
-                mostrarMensaje(`✅ Inscrito a ${materiaNombre}`, "exito");
+                mostrarMensaje(`✅ Inscrito en la nube a ${materiaNombre}`, "exito");
                 await cargarMateriasDisponibles();
                 await cargarMisMaterias();
                 
             } catch (error) {
                 console.error(error);
-                mostrarMensaje("Error al inscribir", "error");
+                mostrarMensaje("Error al inscribir en la nube", "error");
             }
         };
 
         window.desinscribirMateria = async (materiaId, materiaNombre) => {
             if (!estudianteDocId) return;
             
-            if (confirm(`¿Desinscribirte de ${materiaNombre}?`)) {
+            if (confirm(`¿Desinscribirte de ${materiaNombre} en la nube?`)) {
                 try {
                     const materiaRef = doc(db, 'materias', materiaId);
                     const materiaSnap = await getDoc(materiaRef);
@@ -710,12 +715,12 @@
                     
                     estudianteActual.materias_inscritas = (estudianteActual.materias_inscritas || []).filter(id => id !== materiaId);
                     
-                    mostrarMensaje(`❌ Desinscrito de ${materiaNombre}`, "exito");
+                    mostrarMensaje(`❌ Desinscrito de la nube de ${materiaNombre}`, "exito");
                     await cargarMateriasDisponibles();
                     await cargarMisMaterias();
                     
                 } catch (error) {
-                    mostrarMensaje("Error al desinscribir", "error");
+                    mostrarMensaje("Error al desinscribir de la nube", "error");
                 }
             }
         };
@@ -780,31 +785,32 @@
                 
                 const nombreCarrera = await obtenerNombreCarrera(carreraIdActual);
                 
-                document.getElementById('userName').textContent = estudianteActual.nombre || 'Estudiante';
-                document.getElementById('userCarnet').innerHTML = `Carnet: ${estudianteActual.ci || 'No registrado'}`;
+                document.getElementById('userName').textContent = estudianteActual.nombre || 'Estudiante Cloud';
+                document.getElementById('userCarnet').innerHTML = `Carnet Cloud: ${estudianteActual.ci || 'No registrado'}`;
                 document.getElementById('userCarrera').innerHTML = `${nombreCarrera}`;
-                document.getElementById('userSemestre').innerHTML = `${semestreActual}° Semestre`;
+                document.getElementById('userSemestre').innerHTML = `${semestreActual}° Semestre Cloud`;
                 document.getElementById('infoCarrera').innerHTML = `
-                    <strong>Tu Carrera:</strong> ${nombreCarrera}<br>
-                    <strong>Semestre actual:</strong> ${semestreActual}° Semestre
+                    <strong>Tu Carrera Cloud:</strong> ${nombreCarrera}<br>
+                    <strong>Semestre Cloud actual:</strong> ${semestreActual}° Semestre
                 `;
                 document.getElementById('infoSemestre').innerHTML = `
-                    <strong>Información de inscripción:</strong><br>
-                    <small>Materias aprobadas: ${materiasAprobadas.length}</small>
+                    <strong>Información de inscripción en la nube:</strong><br>
+                    <small>Materias aprobadas en la nube: ${materiasAprobadas.length}</small>
                 `;
                 
                 cargarFotoPerfilUrl(estudianteActual.fotoURL);
                 cargarMateriasDisponibles();
             } else {
                 document.getElementById('userName').textContent = user.email;
-                document.getElementById('userCarnet').innerHTML = 'Carnet: No registrado';
+                document.getElementById('userCarnet').innerHTML = 'Carnet Cloud: No registrado';
                 document.getElementById('infoCarrera').innerHTML = `
-                    <strong style="color:#dc3545;">Completa tu perfil primero</strong><br>
-                    <small>Ve a "Mi Perfil" para seleccionar tu carrera</small>
+                    <strong style="color:#dc3545;">Completa tu perfil cloud primero</strong><br>
+                    <small>Ve a "Mi Perfil" para seleccionar tu carrera en la nube</small>
                 `;
-                document.getElementById('materiasDisponibles').innerHTML = '<p>Completa tu perfil para ver las materias disponibles.</p>';
+                document.getElementById('materiasDisponibles').innerHTML = '<p>Completa tu perfil cloud para ver las materias disponibles.</p>';
             }
         });
     </script>
+    <script src="gacbot.js"></script>
 </body>
 </html>

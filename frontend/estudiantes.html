@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal del Estudiante - UTAN</title>
+    <title>CloudTech - Portal del Estudiante</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="gacbot.css">
     <style>
         * {
             margin: 0;
@@ -15,7 +16,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            background: linear-gradient(135deg, #0B5D2A 0%, #1E7A34 50%, #39A845 100%);
             min-height: 100vh;
             padding: 20px;
         }
@@ -26,12 +27,13 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34, #39A845);
             border-radius: 20px;
             padding: 20px;
             margin-bottom: 20px;
             text-align: center;
             color: white;
+            box-shadow: 0 4px 15px rgba(11, 93, 42, 0.3);
         }
 
         .logo-universidad {
@@ -76,7 +78,7 @@
         .user-avatar {
             width: 50px;
             height: 50px;
-            background: #1A3E6F;
+            background: #1E7A34;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -95,10 +97,15 @@
             border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-logout:hover {
+            background: #b02a37;
+            transform: translateY(-2px);
         }
 
         .btn-perfil {
-            background: #C9A03D;
+            background: #39A845;
             color: white;
             border: none;
             padding: 8px 20px;
@@ -106,6 +113,11 @@
             cursor: pointer;
             margin-right: 10px;
             font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-perfil:hover {
+            background: #1E7A34;
+            transform: translateY(-2px);
         }
 
         .btn-admin {
@@ -117,6 +129,11 @@
             cursor: pointer;
             margin-right: 10px;
             font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-admin:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
         }
 
         .welcome-section {
@@ -125,6 +142,7 @@
             background: white;
             padding: 30px;
             border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         .card {
@@ -133,6 +151,12 @@
             padding: 25px;
             margin-bottom: 20px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .card h2 {
+            color: #0B5D2A;
+            border-bottom: 3px solid #39A845;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
         }
 
         .record-grid {
@@ -145,35 +169,37 @@
         .record-item {
             text-align: center;
             padding: 15px;
-            background: #f8f9fa;
+            background: #F3FFF5;
             border-radius: 12px;
+            border: 1px solid #7BC96F;
         }
 
         .record-value {
             font-size: 28px;
             font-weight: bold;
-            color: #1A3E6F;
+            color: #1E7A34;
         }
 
         .materia-card {
-            border: 1px solid #e0e0e0;
+            border: 1px solid #7BC96F;
             border-radius: 16px;
             margin-bottom: 20px;
             padding: 16px;
-            background: #fefefe;
+            background: #F3FFF5;
             transition: all 0.2s;
         }
 
         .materia-card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(11, 93, 42, 0.15);
+            transform: translateX(5px);
         }
 
         .materia-titulo {
             font-size: 1.2rem;
             font-weight: bold;
-            color: #1A3E6F;
+            color: #0B5D2A;
             margin-bottom: 12px;
-            border-left: 4px solid #C9A03D;
+            border-left: 4px solid #39A845;
             padding-left: 12px;
         }
 
@@ -188,10 +214,11 @@
         .nota-item {
             flex: 1;
             text-align: center;
-            background: #f8f9fa;
+            background: white;
             border-radius: 12px;
             padding: 10px;
             min-width: 70px;
+            border: 1px solid #DFF3E2;
         }
 
         .nota-label {
@@ -203,7 +230,7 @@
         .nota-valor {
             font-size: 20px;
             font-weight: bold;
-            color: #1A3E6F;
+            color: #1E7A34;
         }
 
         .materia-footer {
@@ -212,7 +239,7 @@
             align-items: center;
             margin-top: 12px;
             padding-top: 12px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid #7BC96F;
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -220,7 +247,7 @@
         .promedio-valor {
             font-size: 18px;
             font-weight: bold;
-            color: #1A3E6F;
+            color: #0B5D2A;
         }
 
         .examen-valor {
@@ -230,8 +257,8 @@
         }
 
         .estado-aprobado {
-            background: #d4edda;
-            color: #155724;
+            background: #DFF3E2;
+            color: #0B5D2A;
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 12px;
@@ -250,8 +277,8 @@
         .loading-spinner {
             width: 40px;
             height: 40px;
-            border: 4px solid #e0e0e0;
-            border-top-color: #1A3E6F;
+            border: 4px solid #DFF3E2;
+            border-top-color: #1E7A34;
             border-radius: 50%;
             display: inline-block;
             animation: spin 1s linear infinite;
@@ -274,13 +301,13 @@
             text-align: center;
             padding: 20px;
             font-size: 0.75rem;
-            color: rgba(255,255,255,0.6);
-            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.8);
+            border-top: 1px solid rgba(255,255,255,0.2);
             margin-top: 20px;
         }
 
         .btn-imagen {
-            background: #1A3E6F;
+            background: #39A845;
             color: white;
             border: none;
             padding: 8px 20px;
@@ -288,6 +315,11 @@
             cursor: pointer;
             margin-top: 10px;
             font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-imagen:hover {
+            background: #1E7A34;
+            transform: translateY(-2px);
         }
 
         .vista-previa {
@@ -296,6 +328,7 @@
             border-radius: 12px;
             cursor: pointer;
             margin-bottom: 10px;
+            border: 2px solid #7BC96F;
         }
 
         .modal-imagen {
@@ -327,6 +360,10 @@
             cursor: pointer;
             margin-top: 20px;
             font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-cerrar-modal:hover {
+            background: #b02a37;
         }
 
         .certificados-grid {
@@ -341,17 +378,18 @@
             flex: 1;
             min-width: 200px;
             max-width: 240px;
-            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            background: linear-gradient(135deg, #fff 0%, #F3FFF5 100%);
             border-radius: 20px;
             padding: 20px;
             text-align: center;
             transition: all 0.3s;
-            border: 1px solid rgba(26,62,111,0.2);
+            border: 1px solid #7BC96F;
         }
 
         .certificado-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 30px rgba(11, 93, 42, 0.15);
+            border-color: #39A845;
         }
 
         .certificado-icon {
@@ -362,8 +400,8 @@
         .certificado-norma {
             font-size: 1rem;
             font-weight: 700;
-            color: #1A3E6F;
-            background: rgba(26,62,111,0.1);
+            color: #0B5D2A;
+            background: rgba(57, 168, 69, 0.1);
             display: inline-block;
             padding: 4px 12px;
             border-radius: 30px;
@@ -385,26 +423,33 @@
         }
 
         .certificado-fecha {
-            background: #e8f4fd;
+            background: #DFF3E2;
             padding: 3px 10px;
             border-radius: 15px;
-            color: #1A3E6F;
+            color: #0B5D2A;
         }
 
         .certificado-estado {
-            background: #d4edda;
+            background: #DFF3E2;
             padding: 3px 10px;
             border-radius: 15px;
-            color: #28a745;
+            color: #39A845;
         }
 
         .certificado-sello {
             font-size: 0.65rem;
             letter-spacing: 1px;
             color: #C9A03D;
-            border-top: 1px dashed #ddd;
+            border-top: 1px dashed #7BC96F;
             padding-top: 12px;
             margin-top: 5px;
+        }
+
+        .iso-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
         }
 
         @media (max-width: 768px) {
@@ -431,9 +476,9 @@
 <body>
     <div class="container">
         <div class="header">
-            <img src="Logo UTAN.png" alt="UTAN" class="logo-universidad" id="logoUniversidad">
-            <h1 id="nombreUniversidad">Universidad Tecnológica de los Andes</h1>
-            <p id="infoUniversidad">UTAN · Portal del Estudiante</p>
+            <img src="logo cloutech.png" alt="CloudTech" class="logo-universidad" id="logoUniversidad">
+            <h1 id="nombreUniversidad">CloudTech - Universidad Tecnológica</h1>
+            <p id="infoUniversidad">CloudTech · Portal del Estudiante</p>
         </div>
 
         <div class="user-bar">
@@ -442,7 +487,7 @@
                 <div>
                     <h3 id="userName" style="margin:0">Cargando...</h3>
                     <p id="userCarnet" style="margin:5px 0 0; font-size:12px; color:#666;"></p>
-                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#C9A03D; font-weight:bold;"></p>
+                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#39A845; font-weight:bold;"></p>
                 </div>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -466,9 +511,9 @@
                 <h2><i class="fas fa-project-diagram"></i> Malla Curricular</h2>
                 <p style="text-align: center; margin-bottom: 15px; font-size: 14px; color: #555;">Malla Curricular de la Carrera</p>
                 <div style="text-align: center;">
-                    <img src="mallafacarreradeingeneriadesistemasycomputacion.png" alt="Malla Curricular" class="vista-previa" onclick="abrirModalImagen('malla.jpeg')">
+                    <img src="mallacarreraingeneriasistemasycomputacion.png" alt="Malla Curricular" class="vista-previa" onclick="abrirModalImagen('mallacarreraingeneriasistemasycomputacion.png')">
                     <br>
-                    <button class="btn-imagen" onclick="abrirModalImagen('mallafacarreradeingeneriadesistemasycomputacion.png')"><i class="fas fa-image"></i> Ver imagen completa</button>
+                    <button class="btn-imagen" onclick="abrirModalImagen('mallacarreraingeneriasistemasycomputacion.png')"><i class="fas fa-image"></i> Ver imagen completa</button>
                 </div>
             </div>
 
@@ -476,9 +521,9 @@
                 <h2><i class="fas fa-chalkboard-user"></i> Plantel Docente y Horarios</h2>
                 <p style="text-align: center; margin-bottom: 15px; font-size: 14px; color: #555;">Docentes por materia, grados académicos y horarios de clase</p>
                 <div style="text-align: center;">
-                    <img src="docentesutan.png" alt="Plantel Docente" class="vista-previa" onclick="abrirModalImagen('docentes.jpeg')">
+                    <img src="docentescloutech.png" alt="Plantel Docente" class="vista-previa" onclick="abrirModalImagen('docentescloutech.png')">
                     <br>
-                    <button class="btn-imagen" onclick="abrirModalImagen('docentesutan.jpeg')"><i class="fas fa-chalkboard-user"></i> Ver imagen completa</button>
+                    <button class="btn-imagen" onclick="abrirModalImagen('docentescloutech.png')"><i class="fas fa-chalkboard-user"></i> Ver imagen completa</button>
                 </div>
             </div>
 
@@ -495,12 +540,12 @@
         </div>
 
         <div class="footer">
-            <p>Universidad Tecnológica de los Andes - Carrera de Ingeniería Informática</p>
+            <p>CloudTech - Sistema de Gestión Académica</p>
             <p>Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001</p>
         </div>
 
         <div style="position: fixed; bottom: 20px; right: 20px;">
-            <a href="index.html" style="background: #1A3E6F; color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <a href="index.html" style="background: #1E7A34; color: white; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s;">
                 <i class="fas fa-home"></i>
             </a>
         </div>
@@ -531,11 +576,14 @@
                 const universidadDoc = await getDoc(doc(db, 'universidad', 'utan'));
                 if (universidadDoc.exists()) {
                     const uni = universidadDoc.data();
-                    document.getElementById('nombreUniversidad').textContent = uni.nombre;
-                    document.getElementById('infoUniversidad').innerHTML = `${uni.sigla} · Portal del Estudiante`;
+                    document.getElementById('nombreUniversidad').textContent = `CloudTech - ${uni.nombre}`;
+                    document.getElementById('infoUniversidad').innerHTML = `CloudTech · Portal del Estudiante`;
                     if (uni.logoURL) {
                         document.getElementById('logoUniversidad').src = uni.logoURL;
                     }
+                } else {
+                    document.getElementById('nombreUniversidad').textContent = 'CloudTech - Universidad Tecnológica';
+                    document.getElementById('infoUniversidad').innerHTML = 'CloudTech · Portal del Estudiante';
                 }
             } catch (error) {
                 console.error('Error cargando universidad:', error);
@@ -778,17 +826,17 @@
             });
             
             resultsDiv.innerHTML = `
-                <div style="background: #f0f7ff; border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-                    <h3><i class="fas fa-user-graduate"></i> ${estudiante.nombre}</h3>
+                <div style="background: #DFF3E2; border-radius: 16px; padding: 20px; margin-bottom: 20px; border: 1px solid #7BC96F;">
+                    <h3 style="color: #0B5D2A;"><i class="fas fa-user-graduate"></i> ${estudiante.nombre}</h3>
                     <p>Carnet: ${estudiante.ci} | ${estudiante.carreraNombre || 'Ingeniería de Sistemas'}</p>
                 </div>
                 <div class="record-grid">
                     <div class="record-item"><div class="record-value">${notas.length}</div><div>Materias</div></div>
-                    <div class="record-item"><div class="record-value" style="color: #28a745;">${materiasAprobadas}</div><div>Aprobadas</div></div>
+                    <div class="record-item"><div class="record-value" style="color: #39A845;">${materiasAprobadas}</div><div>Aprobadas</div></div>
                     <div class="record-item"><div class="record-value" style="color: #dc3545;">${materiasReprobadas}</div><div>Reprobadas</div></div>
-                    <div class="record-item"><div class="record-value">${promedioGeneral}</div><div>Promedio General</div></div>
+                    <div class="record-item"><div class="record-value" style="color: #0B5D2A;">${promedioGeneral}</div><div>Promedio General</div></div>
                 </div>
-                <h4><i class="fas fa-clipboard-list"></i> Notas registradas en Firestore</h4>
+                <h4 style="color: #0B5D2A; margin: 20px 0 15px 0;"><i class="fas fa-clipboard-list"></i> Notas registradas en Firestore</h4>
                 ${materiasHTML}
                 <small style="display: block; margin-top: 20px; text-align: center; color: #888;">Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001</small>
             `;
@@ -799,5 +847,6 @@
             window.location.href = 'index.html';
         };
     </script>
+    <script src="gacbot.js"></script>
 </body>
 </html>

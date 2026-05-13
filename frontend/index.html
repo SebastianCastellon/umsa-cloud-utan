@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UTAN - Universidad Tecnológica de los Andes</title>
+    <title>CloudTech - Universidad Tecnológica en la Nube</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="gacbot.css">
     <style>
         * {
             margin: 0;
@@ -15,7 +16,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            background: linear-gradient(135deg, #0B5D2A 0%, #1E7A34 50%, #39A845 100%);
             min-height: 100vh;
             overflow-x: hidden;
         }
@@ -33,7 +34,7 @@
             width: 100%;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 20px rgba(11, 93, 42, 0.15);
         }
 
         .logo {
@@ -46,7 +47,7 @@
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #1A3E6F, #C9A03D);
+            background: linear-gradient(135deg, #0B5D2A, #39A845);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -54,8 +55,15 @@
             font-size: 24px;
         }
 
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
         .logo h2 {
-            color: #1A3E6F;
+            color: #0B5D2A;
             font-size: 1.3rem;
         }
 
@@ -74,11 +82,11 @@
         }
 
         .nav-links a:hover {
-            color: #C9A03D;
+            color: #39A845;
         }
 
         .btn-login-nav {
-            background: #1A3E6F;
+            background: #1E7A34;
             color: white;
             padding: 10px 25px;
             border-radius: 30px;
@@ -88,26 +96,66 @@
         }
 
         .btn-login-nav:hover {
-            background: #C9A03D;
+            background: #0B5D2A;
             transform: translateY(-2px);
-            color: #1A3E6F;
+            color: white;
         }
 
-        /* Hero Section */
+        /* Hero Section con Banner de fondo - IMAGEN COMPLETA */
         .hero {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: 100px 50px 50px;
-            flex-wrap: wrap;
-            gap: 30px;
+            justify-content: flex-end;
+            padding: 120px 50px 80px;
+            position: relative;
+            background: url('banner.png') center top / contain no-repeat;
+            background-color: #0B5D2A;
+        }
+
+        /* Para que la imagen se vea completa en pantallas grandes */
+        @media (min-width: 1200px) {
+            .hero {
+                background-size: cover;
+                background-position: center center;
+            }
+        }
+
+        /* Para pantallas más pequeñas, que no se corte la imagen */
+        @media (max-width: 1199px) and (min-width: 768px) {
+            .hero {
+                background-size: contain;
+                background-position: center top;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                background-size: contain;
+                background-position: center top;
+                padding: 100px 20px 60px;
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+            z-index: 1;
         }
 
         .hero-content {
-            flex: 1;
-            min-width: 300px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
             color: white;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
         .hero-content h1 {
@@ -115,6 +163,7 @@
             font-weight: 800;
             margin-bottom: 20px;
             line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
         .hero-content .highlight {
@@ -122,21 +171,23 @@
         }
 
         .hero-content p {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             margin-bottom: 30px;
-            opacity: 0.9;
+            opacity: 0.95;
             line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
         }
 
         .hero-buttons {
             display: flex;
             gap: 20px;
             flex-wrap: wrap;
+            justify-content: center;
         }
 
         .btn-primary {
             background: #C9A03D;
-            color: #1A3E6F;
+            color: #0B5D2A;
             padding: 12px 35px;
             border-radius: 40px;
             text-decoration: none;
@@ -172,24 +223,6 @@
             transform: translateY(-3px);
         }
 
-        .hero-image {
-            flex: 1;
-            min-width: 300px;
-            text-align: center;
-        }
-
-        .hero-icon {
-            font-size: 200px;
-            color: #C9A03D;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
         /* Sections */
         .section {
             padding: 80px 50px;
@@ -197,7 +230,7 @@
         }
 
         .section-dark {
-            background: #f8f9fa;
+            background: #F3FFF5;
         }
 
         .container {
@@ -209,7 +242,7 @@
             text-align: center;
             font-size: 2.5rem;
             font-weight: 700;
-            color: #1A3E6F;
+            color: #0B5D2A;
             margin-bottom: 15px;
         }
 
@@ -218,6 +251,78 @@
             color: #666;
             margin-bottom: 50px;
             font-size: 1.1rem;
+        }
+
+        /* Malla Curricular Section */
+        .malla-section {
+            background: white;
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .malla-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .malla-img {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 3px solid #7BC96F;
+        }
+
+        .malla-img:hover {
+            transform: scale(1.02);
+            border-color: #39A845;
+        }
+
+        .malla-info {
+            margin-top: 30px;
+            text-align: left;
+            background: #F3FFF5;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #7BC96F;
+        }
+
+        .malla-info h3 {
+            color: #0B5D2A;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .facultad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .facultad-card {
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            border-left: 4px solid #39A845;
+            transition: all 0.3s;
+        }
+
+        .facultad-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(11, 93, 42, 0.1);
+        }
+
+        .facultad-card h4 {
+            color: #0B5D2A;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .facultad-card p {
+            color: #555;
+            font-size: 0.9rem;
         }
 
         /* Beneficios Grid */
@@ -234,18 +339,19 @@
             text-align: center;
             transition: 0.3s;
             box-shadow: 0 5px 30px rgba(0,0,0,0.05);
-            border: 1px solid #e0e0e0;
+            border: 1px solid #7BC96F;
         }
 
         .benefit-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(11, 93, 42, 0.15);
+            border-color: #39A845;
         }
 
         .benefit-icon {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -261,12 +367,25 @@
         .benefit-card h3 {
             font-size: 1.4rem;
             margin-bottom: 15px;
-            color: #1A3E6F;
+            color: #0B5D2A;
         }
 
         .benefit-card p {
             color: #666;
             line-height: 1.6;
+        }
+
+        /* Sección de Estudiantes Frases - Imagen completa */
+        .frases-section {
+            width: 100%;
+            padding: 0;
+            background: white;
+        }
+
+        .frases-img {
+            width: 100%;
+            display: block;
+            cursor: pointer;
         }
 
         /* Seguridad Grid */
@@ -282,12 +401,13 @@
             border-radius: 20px;
             text-align: center;
             transition: 0.3s;
-            border: 1px solid #e0e0e0;
+            border: 1px solid #7BC96F;
         }
 
         .security-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(11, 93, 42, 0.1);
+            border-color: #39A845;
         }
 
         .security-icon {
@@ -298,7 +418,7 @@
         .security-card h4 {
             font-size: 1.2rem;
             margin-bottom: 10px;
-            color: #1A3E6F;
+            color: #0B5D2A;
         }
 
         .security-card p {
@@ -308,8 +428,8 @@
 
         .cert-badge {
             display: inline-block;
-            background: #d4edda;
-            color: #155724;
+            background: #DFF3E2;
+            color: #0B5D2A;
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 0.8rem;
@@ -318,7 +438,7 @@
 
         /* Stats Section */
         .stats-section {
-            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34);
             color: white;
             padding: 60px 50px;
         }
@@ -342,59 +462,9 @@
             margin-top: 10px;
         }
 
-        /* Testimonios */
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .testimonial-card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            border: 1px solid #e0e0e0;
-        }
-
-        .testimonial-text {
-            font-style: italic;
-            color: #555;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .testimonial-avatar {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #1A3E6F, #C9A03D);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 20px;
-        }
-
-        .testimonial-author h5 {
-            color: #1A3E6F;
-            font-size: 1rem;
-        }
-
-        .testimonial-author p {
-            color: #666;
-            font-size: 0.8rem;
-        }
-
         /* CTA Section */
         .cta-section {
-            background: linear-gradient(135deg, #0f0c29, #1A3E6F);
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34);
             color: white;
             text-align: center;
             padding: 80px 50px;
@@ -412,7 +482,7 @@
 
         /* Footer */
         .footer {
-            background: #0f0c29;
+            background: #0B5D2A;
             color: rgba(255,255,255,0.7);
             padding: 50px 50px 20px;
         }
@@ -467,6 +537,39 @@
             font-size: 0.8rem;
         }
 
+        /* Modal para imágenes */
+        .modal-imagen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .modal-img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .navbar {
@@ -480,15 +583,15 @@
             }
             
             .hero {
-                padding: 120px 20px 50px;
+                padding: 100px 20px 50px;
             }
             
             .hero-content h1 {
                 font-size: 2rem;
             }
             
-            .hero-icon {
-                font-size: 120px;
+            .hero-content p {
+                font-size: 0.95rem;
             }
             
             .section {
@@ -498,6 +601,14 @@
             .section-title {
                 font-size: 1.8rem;
             }
+
+            .malla-section {
+                padding: 50px 20px;
+            }
+
+            .facultad-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -505,78 +616,78 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">
-            <div class="logo-img">U</div>
-            <h2>UTAN</h2>
+            <div class="logo-img">
+                <img src="logo cloutech.png" alt="CloudTech Logo" onerror="this.src='https://via.placeholder.com/50x50?text=C'">
+            </div>
+            <h2>CloudTech</h2>
         </div>
         <div class="nav-links">
             <a href="#inicio">Inicio</a>
             <a href="#beneficios">Beneficios</a>
+            <a href="#malla">Malla Curricular</a>
             <a href="#seguridad">Seguridad</a>
-            <a href="#testimonios">Testimonios</a>
+            <a href="#frases">Estudiantes</a>
             <a href="login.html" class="btn-login-nav"><i class="fas fa-sign-in-alt"></i> Iniciar Sesión</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section con Banner de fondo - IMAGEN COMPLETA -->
     <section id="inicio" class="hero">
         <div class="hero-content">
-            <h1>Educación de <span class="highlight">Excelencia</span><br>Innovación y Tecnología</h1>
-            <p>La Universidad Tecnológica de los Andes forma profesionales líderes con visión global, combinando rigor académico y tecnología de vanguardia para transformar el futuro.</p>
+            <h1>Educación en la <span class="highlight">Nube</span><br>Innovación y Tecnología Cloud</h1>
+            <p>CloudTech forma profesionales líderes con visión global, combinando rigor académico y tecnología de vanguardia para transformar el futuro en la era digital.</p>
             <div class="hero-buttons">
-                <a href="login.html" class="btn-primary"><i class="fas fa-graduation-cap"></i> Acceder al Sistema</a>
+                <a href="login.html" class="btn-primary"><i class="fas fa-cloud-upload-alt"></i> Acceder al Sistema Cloud</a>
                 <a href="#beneficios" class="btn-secondary"><i class="fas fa-info-circle"></i> Conocer Más</a>
             </div>
-        </div>
-        <div class="hero-image">
-            <i class="fas fa-university hero-icon"></i>
         </div>
     </section>
 
     <!-- Beneficios Section -->
     <section id="beneficios" class="section">
         <div class="container">
-            <h2 class="section-title">¿Por qué estudiar en UTAN?</h2>
-            <p class="section-subtitle">Beneficios exclusivos para nuestros estudiantes</p>
+            <h2 class="section-title">¿Por qué estudiar en CloudTech?</h2>
+            <p class="section-subtitle">Beneficios exclusivos para nuestros estudiantes en la nube</p>
             
             <div class="benefits-grid">
                 <div class="benefit-card">
                     <div class="benefit-icon">
                         <i class="fas fa-cloud-upload-alt"></i>
                     </div>
-                    <h3>Plataforma Cloud</h3>
-                    <p>Accede a tu historial académico, notas y certificados desde cualquier lugar, en cualquier momento, con total seguridad.</p>
+                    <h3>Plataforma Cloud Nativa</h3>
+                    <p>Accede a tu historial académico, notas y certificados desde cualquier lugar, en cualquier momento, con total seguridad y respaldos automáticos.</p>
                 </div>
                 
                 <div class="benefit-card">
                     <div class="benefit-icon">
                         <i class="fas fa-chart-line"></i>
                     </div>
-                    <h3>Seguimiento Académico</h3>
-                    <p>Monitorea tu progreso en tiempo real con gráficos interactivos y reportes personalizados de rendimiento.</p>
+                    <h3>Seguimiento en Tiempo Real</h3>
+                    <p>Monitorea tu progreso académico en tiempo real con dashboards interactivos y reportes personalizados de rendimiento.</p>
                 </div>
                 
                 <div class="benefit-card">
                     <div class="benefit-icon">
                         <i class="fas fa-certificate"></i>
                     </div>
-                    <h3>Certificación Internacional</h3>
-                    <p>Certificados con validez internacional respaldados por estándares ISO, reconocidos en más de 160 países.</p>
+                    <h3>Certificación Internacional Cloud</h3>
+                    <p>Certificados digitales con validez internacional respaldados por estándares ISO y tecnología blockchain.</p>
                 </div>
                 
                 <div class="benefit-card">
                     <div class="benefit-icon">
                         <i class="fas fa-chalkboard-teacher"></i>
                     </div>
-                    <h3>Docentes Calificados</h3>
-                    <p>Más del 80% de nuestros docentes cuentan con maestría y doctorado de universidades de prestigio mundial.</p>
+                    <h3>Docentes Especializados Cloud</h3>
+                    <p>Más del 80% de nuestros docentes cuentan con certificaciones internacionales en tecnologías cloud.</p>
                 </div>
                 
                 <div class="benefit-card">
                     <div class="benefit-icon">
                         <i class="fas fa-briefcase"></i>
                     </div>
-                    <h3>Bolsa de Trabajo</h3>
-                    <p>Convenios con más de 200 empresas para prácticas profesionales y oportunidades laborales exclusivas.</p>
+                    <h3>Bolsa de Trabajo Tech</h3>
+                    <p>Convenios con más de 200 empresas tecnológicas para prácticas profesionales y oportunidades laborales exclusivas.</p>
                 </div>
                 
                 <div class="benefit-card">
@@ -590,17 +701,72 @@
         </div>
     </section>
 
+    <!-- Malla Curricular Section -->
+    <section id="malla" class="malla-section">
+        <div class="malla-container">
+            <h2 class="section-title">Malla Curricular Cloud</h2>
+            <p class="section-subtitle">Estructura académica de nuestras carreras tecnológicas</p>
+            
+            <div style="text-align: center;">
+                <img src="mallacloutech.png" alt="Malla Curricular CloudTech" class="malla-img" onclick="abrirModal('mallacloutech.png')" onerror="this.src='https://via.placeholder.com/1000x600?text=Malla+Curricular+CloudTech'">
+                <p style="margin-top: 15px; color: #666; font-size: 0.85rem;">📌 Haz clic en la imagen para verla en tamaño completo</p>
+            </div>
+            
+            <div class="malla-info">
+                <h3><i class="fas fa-university"></i> 🏛️ Facultades CloudTech (9 en total)</h3>
+                <div class="facultad-grid">
+                    <div class="facultad-card">
+                        <h4>FIT — Ingeniería y Tecnología</h4>
+                        <p>Formación en ingeniería de software, cloud computing y tecnologías emergentes.</p>
+                    </div>
+                    <div class="facultad-card">
+                        <h4>FCS — Ciencias de la Salud</h4>
+                        <p>Profesionales en salud con innovación tecnológica y gestión digital.</p>
+                    </div>
+                    <div class="facultad-card">
+                        <h4>FCE — Ciencias Empresariales</h4>
+                        <p>Líderes en negocios digitales, administración y emprendimiento tecnológico.</p>
+                    </div>
+                    <div class="facultad-card">
+                        <h4>FCI — Ciencias e Innovación</h4>
+                        <p>Investigación y desarrollo en ciencia de datos e inteligencia artificial.</p>
+                    </div>
+                    <div class="facultad-card">
+                        <h4>FAD — Arquitectura y Diseño</h4>
+                        <p>Diseño digital, arquitectura sostenible y construcción virtual.</p>
+                    </div>
+                    <div class="facultad-card">
+                        <h4>FEH — Educación y Humanidades</h4>
+                        <p>Innovación educativa, pedagogía digital y ciencias humanas.</p>
+                    </div>
+                    <div class="facultad-card">
+                        <h4>FAA — Agroindustria y Ambiente</h4>
+                        <p>Tecnología aplicada al agro, sostenibilidad y gestión ambiental.</p>
+                    </div>
+                    <div class="facultad-card">
+                        <h4>FDG — Derecho y Gobernanza</h4>
+                        <p>Derecho digital, gobernanza tecnológica y legalidad en la nube.</p>
+                    </div>
+                    <div class="facultad-card">
+                        <h4>FITD — Innovación y Transformación Digital</h4>
+                        <p>Transformación digital empresarial, innovación y liderazgo tecnológico.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Seguridad Section -->
     <section id="seguridad" class="section section-dark">
         <div class="container">
-            <h2 class="section-title">Seguridad y Protección de Datos</h2>
+            <h2 class="section-title">Seguridad y Protección de Datos Cloud</h2>
             <p class="section-subtitle">Tu información está protegida con los más altos estándares internacionales</p>
             
             <div class="security-grid">
                 <div class="security-card">
                     <div class="security-icon">🔒</div>
                     <h4>ISO/IEC 27001:2022</h4>
-                    <p>Sistema de Gestión de Seguridad de la Información certificado, garantizando la confidencialidad e integridad de tus datos.</p>
+                    <p>Sistema de Gestión de Seguridad de la Información certificado, garantizando la confidencialidad e integridad de tus datos en la nube.</p>
                     <span class="cert-badge">Certificado 2026</span>
                 </div>
                 
@@ -622,13 +788,13 @@
                     <div class="security-icon">🔐</div>
                     <h4>Cifrado de Extremo a Extremo</h4>
                     <p>Toda la información transmitida está protegida con cifrado TLS 1.3 y almacenada con encriptación AES-256.</p>
-                    <span class="cert-badge">Máxima Seguridad</span>
+                    <span class="cert-badge">Máxima Seguridad Cloud</span>
                 </div>
             </div>
             
             <div style="margin-top: 40px; text-align: center;">
                 <p style="color: #666; font-size: 0.9rem;">
-                    <i class="fas fa-check-circle" style="color: #28a745;"></i> Auditorías anuales por entidades certificadoras internacionales
+                    <i class="fas fa-check-circle" style="color: #39A845;"></i> Auditorías anuales por entidades certificadoras internacionales
                 </p>
             </div>
         </div>
@@ -640,15 +806,15 @@
             <div class="stats-grid">
                 <div class="stat-item">
                     <div class="stat-number">15+</div>
-                    <div class="stat-label">Años de Excelencia</div>
+                    <div class="stat-label">Años de Innovación</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number">8,000+</div>
-                    <div class="stat-label">Estudiantes Activos</div>
+                    <div class="stat-label">Estudiantes Cloud</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">12</div>
-                    <div class="stat-label">Carreras Acreditadas</div>
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Facultades</div>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number">98%</div>
@@ -658,61 +824,17 @@
         </div>
     </section>
 
-    <!-- Testimonios Section -->
-    <section id="testimonios" class="section">
-        <div class="container">
-            <h2 class="section-title">Lo que dicen nuestros estudiantes</h2>
-            <p class="section-subtitle">Historias de éxito de nuestra comunidad académica</p>
-            
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        "La plataforma académica de UTAN me ha permitido seguir mi carrera desde cualquier lugar. La seguridad y confiabilidad del sistema es excelente."
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">MG</div>
-                        <div>
-                            <h5>María González</h5>
-                            <p>Ingeniería Informática - 8vo Semestre</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        "Los docentes son de primer nivel y la malla curricular está actualizada con las demandas del mercado laboral actual."
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">CR</div>
-                        <div>
-                            <h5>Carlos Rodríguez</h5>
-                            <p>Ingeniería de Sistemas - Egresado</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        "Gracias al programa de intercambio pude estudiar un semestre en España. Una experiencia que transformó mi vida profesional."
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">AM</div>
-                        <div>
-                            <h5>Ana Lucía Méndez</h5>
-                            <p>Ingeniería Comercial - 6to Semestre</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- Sección de Estudiantes Frases - Imagen completa -->
+    <section id="frases" class="frases-section">
+        <img src="estudiantesfrases.png" alt="Frases de nuestros estudiantes" class="frases-img" onclick="abrirModal('estudiantesfrases.png')" onerror="this.src='https://via.placeholder.com/1200x400?text=Estudiantes+CloudTech'">
     </section>
 
     <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
-            <h2>¡Forma parte de nuestra comunidad académica!</h2>
-            <p>Accede al sistema de gestión académica y comienza a gestionar tu historial universitario de manera segura y eficiente.</p>
-            <a href="login.html" class="btn-primary" style="background: white; color: #1A3E6F;"><i class="fas fa-arrow-right"></i> Ingresar al Sistema</a>
+            <h2>¡Forma parte de nuestra comunidad Cloud Tech!</h2>
+            <p>Accede al sistema de gestión académica en la nube y comienza a gestionar tu historial universitario de manera segura y eficiente.</p>
+            <a href="login.html" class="btn-primary" style="background: white; color: #0B5D2A;"><i class="fas fa-arrow-right"></i> Ingresar al Sistema Cloud</a>
         </div>
     </section>
 
@@ -720,9 +842,9 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-column">
-                <h4>UTAN</h4>
-                <p>Universidad Tecnológica de los Andes<br>
-                Formando líderes con excelencia académica y vocación de servicio a la sociedad.</p>
+                <h4>CloudTech</h4>
+                <p>CloudTech - Universidad Tecnológica en la Nube<br>
+                Formando líderes en tecnología con excelencia académica y visión global.</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-facebook"></i></a>
                     <a href="#"><i class="fab fa-twitter"></i></a>
@@ -735,31 +857,39 @@
                 <h4>Enlaces Rápidos</h4>
                 <p><a href="#inicio">Inicio</a></p>
                 <p><a href="#beneficios">Beneficios</a></p>
-                <p><a href="#seguridad">Seguridad</a></p>
+                <p><a href="#malla">Malla Curricular</a></p>
+                <p><a href="#seguridad">Seguridad Cloud</a></p>
+                <p><a href="#frases">Estudiantes</a></p>
                 <p><a href="login.html">Acceso al Sistema</a></p>
             </div>
             
             <div class="footer-column">
                 <h4>Contacto</h4>
-                <p><i class="fas fa-map-marker-alt"></i> Av. de las Américas Nº 123, La Paz - Bolivia</p>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Cloud Computing Nº 123, La Paz - Bolivia</p>
                 <p><i class="fas fa-phone"></i> +591 2 1234567</p>
-                <p><i class="fas fa-envelope"></i> info@utan.edu.bo</p>
+                <p><i class="fas fa-envelope"></i> info@cloudtech.edu.bo</p>
             </div>
             
             <div class="footer-column">
-                <h4>Certificaciones</h4>
+                <h4>Certificaciones Cloud</h4>
                 <p>✅ ISO 27001:2022</p>
                 <p>✅ ISO 27017:2015</p>
                 <p>✅ ISO 27701:2019</p>
-                <p>✅ RNE Acreditación</p>
+                <p>✅ AWS Certified</p>
             </div>
         </div>
         
         <div class="footer-bottom">
-            <p>&copy; 2024 Universidad Tecnológica de los Andes - Todos los derechos reservados</p>
-            <p>Sistema certificado bajo estándares internacionales de seguridad</p>
+            <p>&copy; 2024 CloudTech - Universidad Tecnológica en la Nube - Todos los derechos reservados</p>
+            <p>Sistema certificado bajo estándares internacionales de seguridad cloud</p>
         </div>
     </footer>
+
+    <!-- Modal para imágenes -->
+    <div id="modalImagen" class="modal-imagen" onclick="cerrarModal()">
+        <button class="cerrar-modal" onclick="cerrarModal()">&times;</button>
+        <img id="modalImg" class="modal-img" src="">
+    </div>
 
     <script>
         // Smooth scrolling para los enlaces del navbar
@@ -775,6 +905,20 @@
                 }
             });
         });
+
+        // Función para abrir modal de imagen
+        function abrirModal(src) {
+            const modal = document.getElementById('modalImagen');
+            const modalImg = document.getElementById('modalImg');
+            modal.style.display = 'flex';
+            modalImg.src = src;
+        }
+
+        // Función para cerrar modal
+        function cerrarModal() {
+            const modal = document.getElementById('modalImagen');
+            modal.style.display = 'none';
+        }
 
         // Animación de números en stats (efecto de conteo)
         const statNumbers = document.querySelectorAll('.stat-number');
@@ -829,7 +973,7 @@
         });
         
         // Efecto de aparición en scroll
-        const fadeElements = document.querySelectorAll('.benefit-card, .security-card, .testimonial-card');
+        const fadeElements = document.querySelectorAll('.benefit-card, .security-card, .facultad-card');
         
         const fadeObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -848,5 +992,6 @@
             fadeObserver.observe(element);
         });
     </script>
+    <script src="gacbot.js"></script>
 </body>
 </html>

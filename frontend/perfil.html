@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Perfil - UTAN</title>
+    <title>Mi Perfil - CloudTech</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="gacbot.css">
     <style>
         * {
             margin: 0;
@@ -14,7 +15,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f0c29 0%, #1A3E6F 50%, #24243e 100%);
+            background: linear-gradient(135deg, #0B5D2A 0%, #1E7A34 50%, #39A845 100%);
             min-height: 100vh;
             padding: 20px;
         }
@@ -25,12 +26,13 @@
         }
 
         .header {
-            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34, #39A845);
             border-radius: 20px;
             padding: 20px;
             margin-bottom: 20px;
             text-align: center;
             color: white;
+            box-shadow: 0 4px 15px rgba(11, 93, 42, 0.3);
         }
 
         .logo-umsa {
@@ -75,7 +77,7 @@
         .user-avatar {
             width: 50px;
             height: 50px;
-            background: #1A3E6F;
+            background: #1E7A34;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -113,7 +115,7 @@
         .card h2 {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #1a1a2e;
+            color: #0B5D2A;
             margin-bottom: 15px;
             display: flex;
             align-items: center;
@@ -124,7 +126,7 @@
             content: '';
             width: 5px;
             height: 25px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #1E7A34, #39A845);
             border-radius: 3px;
             display: inline-block;
         }
@@ -140,7 +142,7 @@
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid #C9A03D;
-            background: #f0f0f0;
+            background: #F3FFF5;
             transition: transform 0.3s;
         }
 
@@ -152,7 +154,7 @@
             width: 150px;
             height: 150px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #1A3E6F, #132A4B);
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -186,12 +188,12 @@
 
         input:focus, select:focus {
             outline: none;
-            border-color: #1A3E6F;
-            box-shadow: 0 0 0 3px rgba(26,62,111,0.1);
+            border-color: #39A845;
+            box-shadow: 0 0 0 3px rgba(57, 168, 69, 0.1);
         }
 
         input[readonly] {
-            background: #f8f9fa;
+            background: #F3FFF5;
             cursor: not-allowed;
         }
 
@@ -206,7 +208,7 @@
         }
 
         .btn-guardar {
-            background: #1A3E6F;
+            background: linear-gradient(135deg, #1E7A34, #39A845);
             color: white;
             padding: 14px;
             border: none;
@@ -220,9 +222,9 @@
         }
 
         .btn-guardar:hover {
-            background: #0D2440;
+            background: linear-gradient(135deg, #0B5D2A, #1E7A34);
             transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(26,62,111,0.3);
+            box-shadow: 0 4px 12px rgba(11, 93, 42, 0.3);
         }
 
         .mensaje {
@@ -234,9 +236,9 @@
         }
 
         .mensaje-exito {
-            background: #d4edda;
-            color: #155724;
-            border-left: 4px solid #28a745;
+            background: #DFF3E2;
+            color: #0B5D2A;
+            border-left: 4px solid #39A845;
         }
 
         .mensaje-error {
@@ -255,7 +257,7 @@
         hr {
             margin: 20px 0;
             border: none;
-            border-top: 1px solid #e0e0e0;
+            border-top: 1px solid #7BC96F;
         }
 
         small {
@@ -268,8 +270,8 @@
         .loading-spinner {
             width: 40px;
             height: 40px;
-            border: 4px solid #e0e0e0;
-            border-top-color: #1A3E6F;
+            border: 4px solid #DFF3E2;
+            border-top-color: #1E7A34;
             border-radius: 50%;
             display: inline-block;
             animation: spin 1s linear infinite;
@@ -284,8 +286,8 @@
             text-align: center;
             padding: 20px;
             font-size: 0.75rem;
-            color: rgba(255,255,255,0.6);
-            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.8);
+            border-top: 1px solid rgba(255,255,255,0.2);
             margin-top: 20px;
         }
 
@@ -311,9 +313,9 @@
 <body>
     <div class="container">
         <div class="header">
-            <img src="Logo UTAN.png" alt="UTAN" class="logo-umsa" onerror="this.style.display='none'">
-            <h1>Universidad Tecnológica de los Andes</h1>
-            <p>UTAN · Sistema de Gestión Académica</p>
+            <img src="Logo UTAN.png" alt="CloudTech" class="logo-umsa" onerror="this.style.display='none'">
+            <h1>CloudTech - Universidad Cloud</h1>
+            <p>CloudTech · Sistema de Gestión Académica en la Nube</p>
         </div>
 
         <div class="user-bar">
@@ -322,19 +324,19 @@
                 <div>
                     <h3 id="userName" style="margin:0">Cargando...</h3>
                     <p id="userCarnet" style="margin:5px 0 0; font-size:12px; color:#666;"></p>
-                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#C9A03D; font-weight:bold;"></p>
+                    <p id="userCarrera" style="margin:5px 0 0; font-size:12px; color:#39A845; font-weight:bold;"></p>
                 </div>
             </div>
-            <button onclick="window.location.href='index.html'" class="btn-volver">← Volver al Dashboard</button>
+            <button onclick="window.location.href='index.html'" class="btn-volver">← Volver al Dashboard Cloud</button>
         </div>
 
         <div class="card">
-            <h2>Mi Perfil Académico</h2>
-            <p style="margin-bottom: 20px; color: #666;">Completa o edita tus datos personales</p>
+            <h2><i class="fas fa-cloud-upload-alt" style="font-size: 1.3rem;"></i> Mi Perfil Cloud</h2>
+            <p style="margin-bottom: 20px; color: #666;">Completa o edita tus datos personales en la nube</p>
 
             <div id="cargando" class="info-cargando">
                 <div class="loading-spinner"></div>
-                Cargando tus datos desde Firestore...
+                Cargando tus datos desde Firestore Cloud...
             </div>
 
             <div id="perfilFormulario" style="display: none;">
@@ -344,9 +346,9 @@
                         <img id="fotoPerfilImg" class="foto-perfil" style="display: none;">
                     </div>
                     <div class="form-group" style="margin-top: 15px;">
-                        <label>URL de tu foto de perfil (opcional)</label>
-                        <input type="url" id="fotoURL" placeholder="https://ejemplo.com/mi-foto.jpg">
-                        <small>Pega el enlace de una imagen (de Google Drive, Imgur, etc.)</small>
+                        <label>URL de tu foto de perfil Cloud (opcional)</label>
+                        <input type="url" id="fotoURL" placeholder="https://ejemplo.com/mi-foto-cloud.jpg">
+                        <small>Pega el enlace de una imagen (de Google Drive, Imgur, etc.) - Almacenamiento Cloud</small>
                     </div>
                 </div>
 
@@ -359,31 +361,31 @@
                             <input type="text" id="nombre" required>
                         </div>
                         <div class="form-group">
-                            <label>Carnet de Identidad</label>
-                            <input type="text" id="ci" readonly style="background:#f0f0f0;">
+                            <label>Carnet de Identidad Cloud</label>
+                            <input type="text" id="ci" readonly style="background:#F3FFF5;">
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="form-group">
-                            <label>Correo electrónico</label>
-                            <input type="email" id="email" readonly style="background:#f0f0f0;">
+                            <label>Correo Cloud</label>
+                            <input type="email" id="email" readonly style="background:#F3FFF5;">
                         </div>
                         <div class="form-group">
-                            <label>Carrera</label>
+                            <label>Carrera Cloud</label>
                             <select id="carreraSelect" required>
-                                <option value="">-- Cargando carreras... --</option>
+                                <option value="">-- Cargando carreras cloud... --</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="form-group">
-                            <label>Facultad</label>
-                            <input type="text" id="facultad" readonly style="background:#f0f0f0;">
+                            <label>Facultad Cloud</label>
+                            <input type="text" id="facultad" readonly style="background:#F3FFF5;">
                         </div>
                         <div class="form-group">
-                            <label>Semestre actual</label>
+                            <label>Semestre Cloud actual</label>
                             <input type="number" id="semestreActual" min="1" max="12" value="1">
                         </div>
                     </div>
@@ -422,25 +424,25 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Número de Diploma de Bachiller</label>
+                        <label>Número de Diploma de Bachiller Cloud</label>
                         <input type="text" id="diplomaBachiller" placeholder="Ej: 2024-123456">
                     </div>
 
                     <div class="form-group">
-                        <label>Teléfono/Celular</label>
+                        <label>Teléfono/Celular Cloud</label>
                         <input type="tel" id="telefono" placeholder="Ej: 76543210">
                     </div>
 
                     <hr>
 
-                    <button type="submit" class="btn-guardar">Guardar Cambios</button>
+                    <button type="submit" class="btn-guardar"><i class="fas fa-cloud-upload-alt"></i> Guardar Cambios en la Nube</button>
                 </form>
             </div>
         </div>
 
         <div class="footer">
-            <p>Universidad Tecnológica de los Andes - Carrera de Ingeniería Informática</p>
-            <p>Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001</p>
+            <p>CloudTech - Carrera de Ingeniería Cloud Computing</p>
+            <p>Datos desde Firestore (Google Cloud) · Sistema certificado ISO 27001 | ISO 27017</p>
         </div>
     </div>
 
@@ -505,7 +507,7 @@
             try {
                 const carrerasSnapshot = await getDocs(collection(db, "carreras"));
                 const selectCarrera = document.getElementById('carreraSelect');
-                selectCarrera.innerHTML = '<option value="">-- Seleccione una carrera --</option>';
+                selectCarrera.innerHTML = '<option value="">-- Seleccione una carrera cloud --</option>';
                 
                 carrerasLista = [];
                 for (const doc of carrerasSnapshot.docs) {
@@ -520,10 +522,10 @@
                     selectCarrera.innerHTML += `<option value="${doc.id}">${carrera.nombre} (${carrera.sigla || ''})</option>`;
                 }
                 
-                console.log("Carreras cargadas:", carrerasLista.length);
+                console.log("Carreras cloud cargadas:", carrerasLista.length);
                 return carrerasLista;
             } catch (error) {
-                console.error("Error cargando carreras:", error);
+                console.error("Error cargando carreras cloud:", error);
                 return [];
             }
         }
@@ -535,9 +537,9 @@
                 if (facultadDoc.exists()) {
                     return facultadDoc.data().nombre;
                 }
-                return 'Facultad no encontrada';
+                return 'Facultad cloud no encontrada';
             } catch (error) {
-                console.error("Error cargando facultad:", error);
+                console.error("Error cargando facultad cloud:", error);
                 return 'Error';
             }
         }
@@ -550,8 +552,8 @@
                     const data = docSnap.data();
                     estudianteActual = data;
                     
-                    document.getElementById('userName').textContent = data.nombre || 'Usuario';
-                    document.getElementById('userCarnet').innerHTML = `Carnet: ${data.ci || 'No registrado'}`;
+                    document.getElementById('userName').textContent = data.nombre || 'Usuario Cloud';
+                    document.getElementById('userCarnet').innerHTML = `Carnet Cloud: ${data.ci || 'No registrado'}`;
                     cargarFotoPerfilUrl(data.fotoURL);
                     
                     document.getElementById('nombre').value = data.nombre || '';
@@ -590,13 +592,13 @@
                     document.getElementById('cargando').style.display = 'none';
                     document.getElementById('perfilFormulario').style.display = 'block';
                 } else {
-                    document.getElementById('cargando').innerHTML = '❌ No se encontró el documento del estudiante.';
-                    mostrarMensaje("No se encontró el documento", "error");
+                    document.getElementById('cargando').innerHTML = '❌ No se encontró el documento del estudiante cloud.';
+                    mostrarMensaje("No se encontró el documento cloud", "error");
                 }
             } catch (error) {
-                console.error("Error cargando datos:", error);
-                document.getElementById('cargando').innerHTML = `❌ Error al cargar: ${error.message}`;
-                mostrarMensaje("Error al cargar los datos: " + error.message, "error");
+                console.error("Error cargando datos cloud:", error);
+                document.getElementById('cargando').innerHTML = `❌ Error al cargar desde la nube: ${error.message}`;
+                mostrarMensaje("Error al cargar los datos cloud: " + error.message, "error");
             }
         }
 
@@ -624,7 +626,7 @@
                 return;
             }
 
-            console.log("🔍 Buscando estudiante con email:", user.email);
+            console.log("🔍 Buscando estudiante cloud con email:", user.email);
             
             await cargarCarrerasDisponibles();
             document.getElementById('carreraSelect').addEventListener('change', onCarreraChange);
@@ -637,27 +639,27 @@
                 if (!querySnapshot.empty) {
                     querySnapshot.forEach(doc => {
                         estudianteDocId = doc.id;
-                        console.log("✅ Documento encontrado, ID:", estudianteDocId);
+                        console.log("✅ Documento cloud encontrado, ID:", estudianteDocId);
                     });
                     await cargarDatos(estudianteDocId);
                 } else {
-                    console.error("❌ No se encontró estudiante con email:", user.email);
+                    console.error("❌ No se encontró estudiante cloud con email:", user.email);
                     document.getElementById('cargando').innerHTML = `
-                        ❌ No se encontró tu información de estudiante.<br>
-                        <small>Email buscado: ${user.email}</small><br>
+                        ❌ No se encontró tu información de estudiante cloud.<br>
+                        <small>Email cloud buscado: ${user.email}</small><br>
                         <small>Verifica que en Firestore exista un estudiante con este email exacto.</small>
                     `;
                 }
             } catch (error) {
-                console.error("Error en consulta:", error);
-                document.getElementById('cargando').innerHTML = `❌ Error al consultar Firestore: ${error.message}`;
+                console.error("Error en consulta cloud:", error);
+                document.getElementById('cargando').innerHTML = `❌ Error al consultar Firestore Cloud: ${error.message}`;
             }
         });
 
         document.getElementById('perfilForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!estudianteDocId) {
-                mostrarMensaje("Error: No se encontró el documento del estudiante", "error");
+                mostrarMensaje("Error: No se encontró el documento del estudiante cloud", "error");
                 return;
             }
 
@@ -665,7 +667,7 @@
             const carreraId = document.getElementById('carreraSelect').value;
             
             if (!carreraId) {
-                mostrarMensaje("Por favor seleccione una carrera", "error");
+                mostrarMensaje("Por favor seleccione una carrera cloud", "error");
                 return;
             }
 
@@ -686,7 +688,7 @@
             try {
                 const docRef = doc(db, "estudiantes", estudianteDocId);
                 await updateDoc(docRef, datosActualizados);
-                mostrarMensaje("✅ Datos guardados correctamente", "exito");
+                mostrarMensaje("✅ Datos guardados correctamente en la nube", "exito");
                 actualizarFotoPreview(fotoURL);
                 cargarFotoPerfilUrl(fotoURL);
                 document.getElementById('userName').textContent = document.getElementById('nombre').value;
@@ -696,10 +698,11 @@
                     document.getElementById('userCarrera').innerHTML = `${carreraEncontrada.nombre}`;
                 }
             } catch (error) {
-                console.error("Error guardando:", error);
-                mostrarMensaje("❌ Error al guardar los datos: " + error.message, "error");
+                console.error("Error guardando en la nube:", error);
+                mostrarMensaje("❌ Error al guardar los datos en la nube: " + error.message, "error");
             }
         });
     </script>
+    <script src="gacbot.js"></script>
 </body>
 </html>
